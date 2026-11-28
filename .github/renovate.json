@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>kiki-ki/renovate-config"],
+  "mise": {
+    "managerFilePatterns": ["dot_config/mise/config.toml"]
+  }
+}

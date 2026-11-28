@@ -7,8 +7,7 @@
   "packageRules": [
     {
       "description": "sheldon rarely releases but is still maintained.",
-      "matchDatasources": ["mise"],
-      "matchPackageNames": ["aqua:rossmacarthur/sheldon"],
+      "matchDepNames": ["aqua:rossmacarthur/sheldon"],
       "abandonmentThreshold": null
     }
   ]

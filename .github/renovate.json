@@ -3,5 +3,13 @@
   "extends": ["github>kiki-ki/renovate-config"],
   "mise": {
     "managerFilePatterns": ["dot_config/mise/config.toml"]
-  }
+  },
+  "packageRules": [
+    {
+      "description": "sheldon rarely releases but is still maintained.",
+      "matchDatasources": ["mise"],
+      "matchPackageNames": ["aqua:rossmacarthur/sheldon"],
+      "abandonmentThreshold": null
+    }
+  ]
 }

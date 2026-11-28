@@ -14,6 +14,8 @@ Apply only the files you changed, e.g. `chezmoi apply ~/.zshrc`. A bare `chezmoi
 
 Add CLI tools used on both OSes to [mise](dot_config/mise/config.toml), and macOS-only ones to the [Brewfile](dot_config/Brewfile).
 
+[Renovate](.github/renovate.json) opens PRs that bump the mise tools in `mise.lock` and the GitHub Actions, following the shared [kiki-ki/renovate-config](https://github.com/kiki-ki/renovate-config) preset. Brewfile entries and Neovim plugins are still updated by hand.
+
 ## Machine-local settings
 
 Read if present and not tracked here:

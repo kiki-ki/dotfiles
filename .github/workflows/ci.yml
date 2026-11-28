@@ -29,3 +29,67 @@ jobs:
         run: |
           "$HOME/.local/bin/chezmoi" --source . --destination "$(mktemp -d)" apply --dry-run
 
+  changes:
+    name: Detect setup changes
+    runs-on: ubuntu-latest
+    outputs:
+      setup: ${{ steps.diff.outputs.setup }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Mirrors when the setup script reruns: its hash covers dot_config/ except nvim/
+      - name: Diff the paths the setup script depends on
+        id: diff
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ] \
+            || [ -n "$(git diff --name-only "$BASE...$HEAD" -- .chezmoiscripts scripts dot_config ':!dot_config/nvim' .github/workflows/ci.yml)" ]; then
+            echo "setup=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "setup=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  setup:
+    name: Setup on ${{ matrix.runner }}
+    needs: changes
+    if: needs.changes.outputs.setup == 'true'
+    concurrency:
+      group: ${{ github.workflow }}-setup-${{ matrix.runner }}-${{ github.ref }}
+      cancel-in-progress: true
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-latest
+          - ubuntu-24.04-arm
+          - macos-latest
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install chezmoi
+        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+      - name: Apply to $HOME, running the setup script as on a fresh machine
+        env:
+          # Avoids the unauthenticated GitHub API rate limit in mise's aqua and github backends
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          "$HOME/.local/bin/chezmoi" --source . apply --force
+
+  status-check:
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [shellcheck, chezmoi, changes, setup]
+    steps:
+      - env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          if [ "$FAILED" = "true" ]; then
+            echo "❌ Checks failed"
+            exit 1
+          fi
+          echo "✅ All checks passed"

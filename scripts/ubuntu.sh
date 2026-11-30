@@ -14,36 +14,24 @@ else
 
   ARCH=$(uname -m)
 
-  apt_packages=(
-    build-essential
-    curl
-    file
-    git
-    gpg
-    grep
-    less
-    lsof
-    procps
-    unzip
-    vim
-    zsh
-  )
-  missing_packages=()
-  for package in "${apt_packages[@]}"; do
-    if ! dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q "install ok installed"; then
-      missing_packages+=("$package")
-    fi
-  done
-  if [ "${#missing_packages[@]}" -gt 0 ]; then
-    # Continue on failure so that mise and the tools below still get installed.
-    if ! { sudo apt-get update && sudo apt-get install -y "${missing_packages[@]}"; }; then
-      echo "⚠️ apt-get failed to install: ${missing_packages[*]}" >&2
-    fi
+  if ! { sudo apt-get update && sudo apt-get install -y \
+    build-essential \
+    curl \
+    file \
+    git \
+    gpg \
+    grep \
+    less \
+    lsof \
+    procps \
+    unzip \
+    vim \
+    zsh; }; then
+    echo "⚠️ apt-get failed; continuing with the rest of the setup" >&2
   fi
 
   # mise
-  # Checks the path rather than PATH so that a mise under /usr/bin, which is
-  # lost when only $HOME persists, does not stop the install into $HOME.
+  # Checks the path, not PATH, so an apt-installed /usr/bin/mise does not block the move to $HOME.
   if [ ! -x "$LOCAL_BIN/mise" ]; then
     curl --proto '=https' --tlsv1.2 -fsSL https://mise.run | MISE_INSTALL_PATH="$LOCAL_BIN/mise" sh
   fi

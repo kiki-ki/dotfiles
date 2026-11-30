@@ -14,8 +14,7 @@ else
 
   ARCH=$(uname -m)
 
-  sudo apt-get update
-  sudo apt-get install -y \
+  if ! { sudo apt-get update && sudo apt-get install -y \
     build-essential \
     curl \
     file \
@@ -27,15 +26,14 @@ else
     procps \
     unzip \
     vim \
-    zsh
+    zsh; }; then
+    echo "⚠️ apt-get failed; continuing with the rest of the setup" >&2
+  fi
 
   # mise
-  if ! command -v mise >/dev/null 2>&1; then
-    sudo install -dm 755 /etc/apt/keyrings
-    curl -fSs https://mise.jdx.dev/gpg-key.pub | sudo tee /etc/apt/keyrings/mise-archive-keyring.asc 1>/dev/null
-    echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.asc] https://mise.jdx.dev/deb stable main" | sudo tee /etc/apt/sources.list.d/mise.list
-    sudo apt-get update -y
-    sudo apt-get install -y mise
+  # Checks the path, not PATH, so an apt-installed /usr/bin/mise does not block the move to $HOME.
+  if [ ! -x "$LOCAL_BIN/mise" ]; then
+    curl --proto '=https' --tlsv1.2 -fsSL https://mise.run | MISE_INSTALL_PATH="$LOCAL_BIN/mise" sh
   fi
   export PATH="$HOME/.local/share/mise/shims:$PATH"
   mise install

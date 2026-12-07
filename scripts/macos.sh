@@ -16,7 +16,7 @@ vscode_dir="$HOME/Library/Application Support/Code/User"
 mkdir -p "$vscode_dir"
 cat "$HOME/.config/vscode/settings.json" > "$vscode_dir/settings.json"
 cat "$HOME/.config/vscode/keybindings.json" > "$vscode_dir/keybindings.json"
-brew bundle cleanup --vscode --force --file="$HOME/.config/Brewfile"
+NODE_NO_WARNINGS=1 brew bundle cleanup --vscode --force --file="$HOME/.config/Brewfile"
 
 step "macOS defaults"
 chflags nohidden ~/Library

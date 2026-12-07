@@ -49,7 +49,10 @@
       "Bash(gh repo view*)",
       "Bash(gh repo clone*)",
       "Bash(gh auth status*)",
-      "Bash(gh api *actions/*)",
+      "Bash(gh api *actions/runs*)",
+      "Bash(gh api *actions/jobs*)",
+      "Bash(gh api *actions/workflows*)",
+      "Bash(gh api *actions/artifacts*)",
       "Bash(ls *)",
       "Bash(cat *)",
       "Bash(head *)",
@@ -107,7 +110,9 @@
       "Bash(gh api *--method*)",
       "Bash(gh api *--field*)",
       "Bash(gh api *--raw-field*)",
-      "Bash(gh api *--input*)"
+      "Bash(gh api *--input*)",
+      "Bash(gh api -i*)",
+      "Bash(gh api * -i*)"
     ],
     "deny": [
       "Bash(sh)",

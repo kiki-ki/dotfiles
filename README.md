@@ -14,10 +14,7 @@ Add CLI tools to [mise](dot_config/mise/config.toml), limited with `os` when onl
 
 ## Machine-local settings
 
-Read if present and not tracked here:
-
-- `~/.zshrc.local`: sourced at the end of `.zshrc`
-- `~/.gitconfig_shared`: included from `.gitconfig`
+`.zshrc` sources `~/.zshrc.local` at the end if it exists. It is not tracked here.
 
 ## Claude Code settings
 

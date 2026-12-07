@@ -50,9 +50,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install chezmoi
         run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
-      - name: Check that the casks exist, and skip installing them
+      - name: Check that the formulae and casks exist, and skip installing them
         if: runner.os == 'macOS'
         run: |
+          formulae=$(brew bundle list --formula --file=dot_config/Brewfile | tr '\n' ' ')
+          brew info --formula $formulae > /dev/null
+          echo "HOMEBREW_BUNDLE_BREW_SKIP=$formulae" >> "$GITHUB_ENV"
           casks=$(brew bundle list --cask --file=dot_config/Brewfile | tr '\n' ' ')
           brew info --cask $casks > /dev/null
           echo "HOMEBREW_BUNDLE_CASK_SKIP=$casks" >> "$GITHUB_ENV"

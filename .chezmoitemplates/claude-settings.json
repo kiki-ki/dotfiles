@@ -250,6 +250,11 @@
       "Bash(git* switch *--discard-changes*)",
       "Bash(git* switch -C *)",
       "Bash(git* switch * -C *)",
+      "Bash(git* checkout -f*)",
+      "Bash(git* checkout * -f*)",
+      "Bash(git* checkout *--force*)",
+      "Bash(git* checkout -B *)",
+      "Bash(git* checkout * -B *)",
       "Bash(gh release* delete *)"
     ],
     "defaultMode": "auto"

@@ -17,4 +17,4 @@ set -eu
 {{ else if eq .chezmoi.os "linux" -}}
 {{ include "scripts/ubuntu.sh" }}
 {{ end -}}
-printf '\n✓ Done\n'
+step "Done"

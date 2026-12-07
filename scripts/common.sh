@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 
-step() { printf '\n==> %s\n' "$1"; }
+step() { printf '\n● %s\n' "$1"; }
 
 setup_common() {
   export PATH="$HOME/.local/bin:$PATH"

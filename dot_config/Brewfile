@@ -1,12 +1,8 @@
 cask_args appdir: "/Applications"
 
 brew "eza"
-brew "googleworkspace-cli"
 brew "grep"
-brew "kubernetes-cli"
 brew "less"
-brew "shellcheck"
-brew "stern"
 brew "tree"
 
 cask "ankerwork"

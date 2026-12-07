@@ -16,7 +16,6 @@ vscode_dir="$HOME/Library/Application Support/Code/User"
 mkdir -p "$vscode_dir"
 cat "$HOME/.config/vscode/settings.json" > "$vscode_dir/settings.json"
 cat "$HOME/.config/vscode/keybindings.json" > "$vscode_dir/keybindings.json"
-# Extensions are declared in the Brewfile; --vscode leaves unlisted formulae and casks alone
 brew bundle cleanup --vscode --force --file="$HOME/.config/Brewfile"
 
 step "macOS defaults"

@@ -2,7 +2,13 @@
 set -eu
 
 {{/* Every file the setup reads, so that changing one reruns it */ -}}
-{{ range list "dot_config/Brewfile" "dot_config/mise/config.toml" "dot_config/mise/mise.lock" "dot_config/vscode/settings.json" "dot_config/vscode/keybindings.json" -}}
+{{ range list
+  "dot_config/Brewfile"
+  "dot_config/mise/config.toml"
+  "dot_config/mise/mise.lock"
+  "dot_config/vscode/settings.json"
+  "dot_config/vscode/keybindings.json"
+-}}
 # {{ . }}: {{ include . | sha256sum }}
 {{ end }}
 {{ include "scripts/common.sh" }}

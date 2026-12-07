@@ -12,8 +12,6 @@ if ! sudo -v; then
 else
   echo "🚀 start: setup for ubuntu..."
 
-  ARCH=$(uname -m)
-
   if ! { sudo apt-get update && sudo apt-get install -y \
     build-essential \
     curl \
@@ -43,12 +41,6 @@ else
     if [ "$SHELL" != "$(command -v zsh)" ]; then
        sudo chsh -s "$(command -v zsh)" "$(whoami)"
     fi
-  fi
-
-  # eza
-  if ! command -v eza >/dev/null 2>&1; then
-    curl --proto '=https' --tlsv1.2 -fL "https://github.com/eza-community/eza/releases/latest/download/eza_$ARCH-unknown-linux-gnu.tar.gz" | tar xz -C "$LOCAL_BIN"
-    chmod +x "$LOCAL_BIN/eza"
   fi
 
   # claude code

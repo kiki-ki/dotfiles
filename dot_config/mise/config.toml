@@ -28,6 +28,11 @@ python = "latest"
 "aqua:jqlang/jq" = "latest"
 "aqua:aws/aws-cli" = "latest"
 "aqua:astral-sh/uv" = "latest"
+"aqua:eza-community/eza" = { version = "latest", os = ["linux"] }
+"aqua:koalaman/shellcheck" = { version = "latest", os = ["macos"] }
+"aqua:kubernetes/kubectl" = { version = "latest", os = ["macos"] }
+"aqua:stern/stern" = { version = "latest", os = ["macos"] }
 
 "github:seachicken/gh-poi" = { version = "latest", bin = "gh-poi" }
 "github:kiki-ki/go-qo" = "latest"
+"github:googleworkspace/cli" = { version = "latest", os = ["macos"] }

@@ -10,6 +10,7 @@ setup_common() {
   if [ ! -x "$HOME/.local/bin/mise" ]; then
     curl --proto '=https' --tlsv1.2 -fsSL https://mise.run | sh
   fi
+  mise self-update --yes
   mise install
 
   step "Claude Code"

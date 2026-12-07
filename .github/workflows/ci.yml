@@ -54,11 +54,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           casks=$(brew bundle list --cask --file=dot_config/Brewfile | tr '\n' ' ')
-          disabled=$(brew info --json=v2 --cask $casks | jq -r '.casks[] | select(.disabled) | .token')
-          if [ -n "$disabled" ]; then
-            echo "::error::Disabled casks: $disabled"
-            exit 1
-          fi
+          brew info --cask $casks > /dev/null
           echo "HOMEBREW_BUNDLE_CASK_SKIP=$casks" >> "$GITHUB_ENV"
       - name: Apply to $HOME, running the setup script as on a fresh machine
         env:

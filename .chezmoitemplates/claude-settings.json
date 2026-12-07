@@ -98,6 +98,8 @@
       "Bash(gh api graphql*mergeBranch*)",
       "Bash(gh api graphql*AutoMerge*)",
       "Bash(gh pr review *--approve*)",
+      "Bash(gh pr review* -a)",
+      "Bash(gh pr review* -a *)",
       "Bash(gh api *APPROVE*)",
       "Bash(gh api graphql*@*)",
       "Bash(gh workflow* run *)",

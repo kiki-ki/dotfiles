@@ -10,7 +10,6 @@ setup_common() {
   if [ ! -x "$HOME/.local/bin/mise" ]; then
     curl --proto '=https' --tlsv1.2 -fsSL https://mise.run | sh
   fi
-  # An older mise rewrites mise.lock into its own format on every install
   mise self-update --yes
   mise install
 

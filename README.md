@@ -21,7 +21,7 @@ Read if present and not tracked here:
 
 ## Claude Code settings
 
-`chezmoi apply` writes each top-level key of [claude-settings.json](.chezmoitemplates/claude-settings.json) into `~/.claude/settings.json`, replacing its whole value, except `enabledPlugins` and `extraKnownMarketplaces`, which are merged so plugins added with `/plugin` on one machine stay. Other keys in `~/.claude/settings.json` are left alone, so a key deleted from claude-settings.json stays there until you remove it by hand.
+`chezmoi apply` writes each top-level key of [claude-settings.json](.chezmoitemplates/claude-settings.json) into `~/.claude/settings.json` and replaces its whole value. `enabledPlugins` and `extraKnownMarketplaces` are merged instead, so plugins added with `/plugin` on one machine stay. Other keys in `~/.claude/settings.json` are left alone, so a key deleted from claude-settings.json stays there until you remove it by hand.
 
 To add a plugin to every machine, list it in `enabledPlugins` of claude-settings.json, then on each machine:
 

@@ -71,5 +71,6 @@ jobs:
     if: always()
     needs: [shellcheck, chezmoi, setup]
     steps:
-      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: exit 1
+      - uses: kiki-ki/actions/status-check@e83b7572eeb1e592c8eea0d52460f87ea66987a5 # v1.0.0
+        with:
+          needs: ${{ toJSON(needs) }}

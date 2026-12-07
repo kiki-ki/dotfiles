@@ -9,6 +9,8 @@ brew update
 # Reruns on any dot_config change, where upgrades can mean hours of source builds
 brew bundle install --no-upgrade --file="$HOME/.config/Brewfile"
 
+setup_common
+
 step "VS Code"
 vscode_dir="$HOME/Library/Application Support/Code/User"
 mkdir -p "$vscode_dir"

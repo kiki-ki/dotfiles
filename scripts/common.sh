@@ -1,23 +1,25 @@
 # shellcheck shell=bash
 
-export PATH="$HOME/.local/bin:$PATH"
+step() { printf '\n==> %s\n' "$1"; }
 
-step "mise"
-# Checks the path, not PATH, so an apt-installed /usr/bin/mise does not block the move to $HOME.
-# Homebrew's formula has no bottle for this setup and would build mise from source for hours.
-if [ ! -x "$HOME/.local/bin/mise" ]; then
-  curl --proto '=https' --tlsv1.2 -fsSL https://mise.run | sh
-fi
-mise install
+setup_common() {
+  export PATH="$HOME/.local/bin:$PATH"
 
-step "Claude Code"
-if ! command -v claude >/dev/null 2>&1; then
-  curl --proto '=https' --tlsv1.2 -fsSL https://claude.ai/install.sh | bash
-fi
+  step "mise"
+  # Checks the path, not PATH, so an apt-installed /usr/bin/mise does not block the move to $HOME.
+  # Homebrew's formula has no bottle for this setup and would build mise from source for hours.
+  if [ ! -x "$HOME/.local/bin/mise" ]; then
+    curl --proto '=https' --tlsv1.2 -fsSL https://mise.run | sh
+  fi
+  mise install
 
-step "Login shell"
-if zsh_path=$(command -v zsh) && [ "$SHELL" != "$zsh_path" ]; then
-  sudo chsh -s "$zsh_path" "$(whoami)"
-fi
+  step "Claude Code"
+  if ! command -v claude >/dev/null 2>&1; then
+    curl --proto '=https' --tlsv1.2 -fsSL https://claude.ai/install.sh | bash
+  fi
 
-printf '\n✓ Done\n'
+  step "Login shell"
+  if zsh_path=$(command -v zsh) && [ "$SHELL" != "$zsh_path" ]; then
+    sudo chsh -s "$zsh_path" "$(whoami)"
+  fi
+}

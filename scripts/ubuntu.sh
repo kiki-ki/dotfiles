@@ -18,3 +18,5 @@ if ! { sudo apt-get update && sudo apt-get install -y \
   zsh; }; then
   echo "warning: apt-get failed; continuing" >&2
 fi
+
+setup_common

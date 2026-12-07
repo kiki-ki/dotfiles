@@ -6,7 +6,7 @@ if ! command -v brew >/dev/null 2>&1; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 brew update
-# Reruns on any dot_config change, where upgrades can mean hours of source builds
+# Reruns whenever the Brewfile or mise config changes, and upgrades can mean hours of source builds
 brew bundle install --no-upgrade --file="$HOME/.config/Brewfile"
 
 setup_common

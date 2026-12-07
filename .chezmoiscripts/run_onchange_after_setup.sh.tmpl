@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+
+{{/* Every file the setup reads, so that changing one reruns it */ -}}
+{{ range list "dot_config/Brewfile" "dot_config/mise/config.toml" "dot_config/mise/mise.lock" "dot_config/vscode/settings.json" "dot_config/vscode/keybindings.json" -}}
+# {{ . }}: {{ include . | sha256sum }}
+{{ end }}
+{{ include "scripts/common.sh" }}
+{{ if eq .chezmoi.os "darwin" -}}
+{{ include "scripts/macos.sh" }}
+{{ else if eq .chezmoi.os "linux" -}}
+{{ include "scripts/ubuntu.sh" }}
+{{ end -}}
+printf '\n✓ Done\n'

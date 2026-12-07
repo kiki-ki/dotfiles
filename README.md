@@ -8,11 +8,9 @@ kiki-ki's dotfiles for macOS and Ubuntu, managed with [chezmoi](https://www.chez
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b $HOME/.local/bin init --apply kiki-ki
 ```
 
-## Updating
+## Adding tools
 
-Apply only the files you changed, e.g. `chezmoi apply ~/.zshrc`. A bare `chezmoi apply` after any change under `dot_config/` reruns the setup script (brew and mise), which can take a long time.
-
-Add CLI tools used on both OSes to [mise](dot_config/mise/config.toml), and macOS-only ones to the [Brewfile](dot_config/Brewfile).
+Add CLI tools to [mise](dot_config/mise/config.toml), limited with `os` when only one OS needs them. Use the [Brewfile](dot_config/Brewfile) only for apps and for tools mise cannot install on macOS.
 
 ## Machine-local settings
 

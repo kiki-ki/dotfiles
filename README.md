@@ -18,15 +18,9 @@ Add CLI tools to [mise](dot_config/mise/config.toml), limited with `os` when onl
 
 ## GitHub authentication
 
-git and `gh` get tokens from [ghtkn](https://github.com/suzuki-shunsuke/ghtkn). git rewrites GitHub SSH URLs to HTTPS, so every push goes through ghtkn. A token expires after 8 hours, and git and `gh` fail until you run `gha`, which authenticates every app in `~/.config/ghtkn/ghtkn.yaml`.
+git and `gh` use tokens from [ghtkn](https://github.com/suzuki-shunsuke/ghtkn), which expire after 8 hours. Run `gha` to authenticate again.
 
-chezmoi creates `ghtkn.yaml` with the personal app only and does not overwrite it later. On a work machine, add the work org's app at the top of the file by hand. The first app is the default, and `gh` uses it unless `GHTKN_APP` names another app. Keep work settings out of this repository, because it is public.
-
-On a personal machine, remove the credentials that ghtkn replaces, because they can reach the work org:
-
-1. Run `gh auth logout`.
-2. Run `printf 'protocol=https\nhost=github.com\n\n' | git credential-osxkeychain erase` on macOS.
-3. Delete the machine's SSH key in the GitHub settings under SSH and GPG keys.
+chezmoi creates `~/.config/ghtkn/ghtkn.yaml` only when it is missing. On a work machine, add the work app at the top of the file by hand, so that it stays out of this public repository.
 
 ## Claude Code settings
 

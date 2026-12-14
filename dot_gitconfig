@@ -43,7 +43,7 @@
 [alias]
   pushf = push --force-with-lease --force-if-includes
 
-[credential "https://github.com"]
+[credential "https://github.com/"]
   # The empty helper drops osxkeychain, which the system gitconfig sets on macOS
   helper =
   helper = !ghtkn git-credential

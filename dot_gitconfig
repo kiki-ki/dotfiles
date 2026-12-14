@@ -48,3 +48,7 @@
   helper =
   helper = !ghtkn git-credential
   useHttpPath = true
+
+[url "https://github.com/"]
+  insteadOf = git@github.com:
+  insteadOf = ssh://git@github.com/

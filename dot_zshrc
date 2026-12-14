@@ -10,8 +10,6 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
-  # mise puts its tools first, so move ~/.local/bin back ahead for the gh wrapper
-  export PATH="$HOME/.local/bin:$PATH"
 fi
 
 eval "$(starship init zsh)"
@@ -75,6 +73,10 @@ function _gum_commit() {
   fi
 
   git commit -m "$TYPE$SCOPE: $SUMMARY"
+}
+
+function gh() {
+  ghtkn exec -- gh "$@"
 }
 
 # ghtkn has no command to list apps, so read them from its shell completion

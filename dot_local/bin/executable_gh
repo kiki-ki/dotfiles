@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+gh=$(mise which gh)
+
+if [ -n "${GH_TOKEN:-}${GITHUB_TOKEN:-}" ]; then
+  exec "$gh" "$@"
+fi
+
+exec ghtkn exec -- "$gh" "$@"

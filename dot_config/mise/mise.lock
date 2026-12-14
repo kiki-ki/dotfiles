@@ -376,6 +376,29 @@ checksum = "sha256:951ba00a33ea09b9e64c8ab7b71443b9be4d65f6f6c91b184fbec6d684d9d
 url = "https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/stern/stern/releases/assets/666034869"
 
+[[tools."aqua:suzuki-shunsuke/ghtkn"]]
+version = "0.4.3"
+backend = "aqua:suzuki-shunsuke/ghtkn"
+specifiers = ["latest"]
+
+[tools."aqua:suzuki-shunsuke/ghtkn"."platforms.linux-arm64"]
+checksum = "sha256:8d7f539a0a924d7ea9873d180f8f13692252e762eb905959ad1c7b856290a1bb"
+url = "https://github.com/suzuki-shunsuke/ghtkn/releases/download/v0.4.3/ghtkn_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/suzuki-shunsuke/ghtkn/releases/assets/678521191"
+provenance = "github-attestations"
+
+[tools."aqua:suzuki-shunsuke/ghtkn"."platforms.linux-x64"]
+checksum = "sha256:e451a18622995f9cca89a149d1d1d54e886c8656e9592adc512a60a522b18709"
+url = "https://github.com/suzuki-shunsuke/ghtkn/releases/download/v0.4.3/ghtkn_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/suzuki-shunsuke/ghtkn/releases/assets/678521178"
+provenance = "github-attestations"
+
+[tools."aqua:suzuki-shunsuke/ghtkn"."platforms.macos-arm64"]
+checksum = "sha256:9ed2f1e9b191d4e5161841d8b7d173a96d217ac5ae79be100ec5dcd4ddeb5197"
+url = "https://github.com/suzuki-shunsuke/ghtkn/releases/download/v0.4.3/ghtkn_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/suzuki-shunsuke/ghtkn/releases/assets/678521153"
+provenance = "github-attestations"
+
 [[tools."github:googleworkspace/cli"]]
 version = "0.22.5"
 backend = "github:googleworkspace/cli"

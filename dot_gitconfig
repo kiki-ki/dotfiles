@@ -43,3 +43,8 @@
 [alias]
   pushf = push --force-with-lease --force-if-includes
 
+[credential]
+  # The empty helper drops osxkeychain, which the system gitconfig sets on macOS
+  helper =
+  helper = !ghtkn git-credential
+  useHttpPath = true

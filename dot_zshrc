@@ -10,6 +10,8 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
+  # mise puts its tools first, so move ~/.local/bin back ahead for the gh wrapper
+  export PATH="$HOME/.local/bin:$PATH"
 fi
 
 eval "$(starship init zsh)"
@@ -75,6 +77,13 @@ function _gum_commit() {
   git commit -m "$TYPE$SCOPE: $SUMMARY"
 }
 
+# ghtkn has no command to list apps, so read them from its shell completion
+function gha() {
+  ghtkn __complete auth "" 2>/dev/null | grep -v '^:' | while read -r app; do
+    ghtkn auth "$app" </dev/tty
+  done
+}
+
 ### Aliases ###
 
 # cd
@@ -124,6 +133,7 @@ alias k="kubectl"
 export EDITOR=nvim
 export VISUAL=nvim
 export PAGER=less
+export GHTKN_CLIPBOARD=true
 
 ### Final ###
 

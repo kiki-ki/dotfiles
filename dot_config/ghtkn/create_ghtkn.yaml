@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/suzuki-shunsuke/ghtkn/main/json-schema/ghtkn.json
+apps:
+  - name: kiki-ki/write
+    client_id: Iv23li9mpv36CfHI0hM2
+    git_owner: kiki-ki

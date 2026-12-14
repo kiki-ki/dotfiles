@@ -16,6 +16,12 @@ Add CLI tools to [mise](dot_config/mise/config.toml), limited with `os` when onl
 
 `.zshrc` sources `~/.zshrc.local` at the end if it exists. It is not tracked here.
 
+## GitHub authentication
+
+git and `gh` use tokens from [ghtkn](https://github.com/suzuki-shunsuke/ghtkn), which expire after 8 hours. Run `gha` to authenticate again.
+
+chezmoi creates `~/.config/ghtkn/ghtkn.yaml` only when it is missing. On a work machine, add the work app at the top of the file by hand, so that it stays out of this public repository. `gha` and `gh` then use the work app, so run `gha kiki-ki/write` and set `GHTKN_APP=kiki-ki/write` to work on personal repositories there.
+
 ## Claude Code settings
 
 `chezmoi apply` writes each top-level key of [claude-settings.json](.chezmoitemplates/claude-settings.json) into `~/.claude/settings.json` and replaces its whole value. `enabledPlugins` and `extraKnownMarketplaces` are merged instead, so plugins added with `/plugin` on one machine stay. Other keys in `~/.claude/settings.json` are left alone, so a key deleted from claude-settings.json stays there until you remove it by hand.

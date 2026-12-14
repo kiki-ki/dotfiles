@@ -75,6 +75,10 @@ function _gum_commit() {
   git commit -m "$TYPE$SCOPE: $SUMMARY"
 }
 
+function gh() {
+  ghtkn exec -e GH_TOKEN -- gh "$@"
+}
+
 ### Aliases ###
 
 # cd
@@ -104,6 +108,9 @@ alias gs="git switch"
 alias gco="git checkout"
 alias gcp="git cherry-pick"
 
+# ghtkn
+alias gha="ghtkn auth"
+
 # docker
 alias d="docker"
 alias dc="docker compose"
@@ -124,6 +131,7 @@ alias k="kubectl"
 export EDITOR=nvim
 export VISUAL=nvim
 export PAGER=less
+export GHTKN_CLIPBOARD=true
 
 ### Final ###
 

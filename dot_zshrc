@@ -79,13 +79,6 @@ function gh() {
   ghtkn exec -- gh "$@"
 }
 
-# ghtkn has no command to list apps, so read them from its shell completion
-function gha() {
-  ghtkn __complete auth "" 2>/dev/null | grep -v '^:' | while read -r app; do
-    ghtkn auth "$app" </dev/tty
-  done
-}
-
 ### Aliases ###
 
 # cd
@@ -114,6 +107,9 @@ alias gst="git status"
 alias gs="git switch"
 alias gco="git checkout"
 alias gcp="git cherry-pick"
+
+# ghtkn
+alias gha="ghtkn auth"
 
 # docker
 alias d="docker"

@@ -76,7 +76,7 @@ function _gum_commit() {
 }
 
 function gh() {
-  ghtkn exec -- gh "$@"
+  ghtkn exec -e GH_TOKEN -- gh "$@"
 }
 
 ### Aliases ###

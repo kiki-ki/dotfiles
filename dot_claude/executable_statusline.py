@@ -4,15 +4,15 @@ from datetime import datetime
 from typing import Any
 
 R = '\033[0m'
-DIM = '\033[38;2;110;118;129m'
+GRAY = '\033[38;2;110;118;129m'
 RED = '\033[31m'
 CYAN = '\033[36m'
 GREEN = '\033[32m'
 YELLOW = '\033[33m'
 MAGENTA = '\033[95m'
-REVIEW_COLORS = {'approved': GREEN, 'changes_requested': RED, 'pending': YELLOW, 'draft': DIM}
+REVIEW_COLORS = {'approved': GREEN, 'changes_requested': RED, 'pending': YELLOW, 'draft': GRAY}
 RINGS = ['○', '◔', '◑', '◕', '●']
-SEP = f' {DIM}|{R} '
+SEP = f' {GRAY}|{R} '
 
 
 def gradient(pct):
@@ -81,7 +81,7 @@ def rate_limit(key, label, fmt):
   if not pct:
     return None
   resets_at = val('rate_limits', key, 'resets_at')
-  reset = f' {DIM}~{datetime.fromtimestamp(resets_at).strftime(fmt)}{R}' if resets_at else ''
+  reset = f' {GRAY}~{datetime.fromtimestamp(resets_at).strftime(fmt)}{R}' if resets_at else ''
   return ring(label, pct) + reset
 
 
@@ -90,12 +90,12 @@ directory = os.path.basename(val('workspace', 'current_dir') or '')
 print(SEP.join([
   f'{MAGENTA}{val("model", "display_name") or "Claude"}{R}',
   f'{CYAN}{directory}{R}{git_info()}{pr_info()}',
-  f'{DIM}{fmt_duration(int(val("cost", "total_duration_ms")))}{R}',
+  f'{GRAY}{fmt_duration(int(val("cost", "total_duration_ms")))}{R}',
 ]))
 
 print(SEP.join(filter(None, [
   ring('ctx', val('context_window', 'used_percentage')),
   rate_limit('five_hour', '5h', '%H:%M'),
   rate_limit('seven_day', '7d', '%-m/%-d'),
-  f'{DIM}${val("cost", "total_cost_usd"):.2f}{R}',
+  f'{GRAY}${val("cost", "total_cost_usd"):.2f}{R}',
 ])))

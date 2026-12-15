@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 import json, sys, subprocess, os
+from datetime import datetime
 
 R = '\033[0m'
-DIM = '\033[2m'
+DIM = '\033[38;2;110;118;129m'
+RED = '\033[31m'
 CYAN = '\033[36m'
 GREEN = '\033[32m'
 YELLOW = '\033[33m'
 MAGENTA = '\033[95m'
+REVIEW_COLORS = {'approved': GREEN, 'changes_requested': RED, 'pending': YELLOW, 'draft': DIM}
 RINGS = ['○', '◔', '◑', '◕', '●']
 SEP = f' {DIM}|{R} '
 
@@ -63,20 +66,51 @@ def val(*keys):
   return d or 0
 
 
+def pr_info():
+  number = val('pr', 'number')
+  if not number:
+    return ''
+  state = val('pr', 'review_state') or ''
+  label = f'#{number} {state}' if state else f'#{number}'
+  text = f'{REVIEW_COLORS.get(state, "")}{label}{R}'
+  url = val('pr', 'url')
+  if url:
+    text = f'\033]8;;{url}\033\\{text}\033]8;;\033\\'
+  return ' ' + text
+
+
+def reset_time(value, fmt):
+  if not value:
+    return ''
+  try:
+    if isinstance(value, (int, float)):
+      at = datetime.fromtimestamp(value / 1000 if value > 1e12 else value)
+    else:
+      at = datetime.fromisoformat(str(value).replace('Z', '+00:00')).astimezone()
+  except (ValueError, OverflowError, OSError):
+    return ''
+  return f' {DIM}~{at.strftime(fmt)}{R}'
+
+
 model = val('model', 'display_name') or 'Claude'
+effort = val('effort', 'level')
+if effort:
+  model += f' {effort}'
+if val('fast_mode'):
+  model += ' fast'
 directory = os.path.basename(val('workspace', 'current_dir') or '')
 
 print(SEP.join([
   f'{MAGENTA}{model}{R}',
-  f'{CYAN}{directory}{git_info()}{R}',
-  fmt_duration(int(val('cost', 'total_duration_ms'))),
+  f'{CYAN}{directory}{git_info()}{R}{pr_info()}',
+  f"{DIM}{fmt_duration(int(val('cost', 'total_duration_ms')))}{R}",
 ]))
 
 metrics = [ring('ctx', val('context_window', 'used_percentage'))]
-for key, label in [('five_hour', '5h'), ('seven_day', '7d')]:
+for key, label, fmt in [('five_hour', '5h', '%H:%M'), ('seven_day', '7d', '%-m/%-d')]:
   pct = val('rate_limits', key, 'used_percentage')
   if pct:
-    metrics.append(ring(label, pct))
-metrics.append(f'${val("cost", "total_cost_usd"):.2f}')
+    metrics.append(ring(label, pct) + reset_time(val('rate_limits', key, 'resets_at'), fmt))
+metrics.append(f'{DIM}${val("cost", "total_cost_usd"):.2f}{R}')
 
 print(SEP.join(metrics))

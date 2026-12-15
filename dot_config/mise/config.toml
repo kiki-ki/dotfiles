@@ -4,6 +4,9 @@ lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 minimum_release_age = "3d"
 
+[env]
+_.path = ["~/.local/bin"]
+
 [tools]
 go = "latest"
 node = "latest"

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+gh=$(mise -C "$HOME" which gh)
+exec ghtkn exec -e GH_TOKEN -- "$gh" "$@"

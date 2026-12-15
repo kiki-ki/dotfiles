@@ -75,10 +75,6 @@ function _gum_commit() {
   git commit -m "$TYPE$SCOPE: $SUMMARY"
 }
 
-function gh() {
-  ghtkn exec -e GH_TOKEN -- gh "$@"
-}
-
 ### Aliases ###
 
 # cd

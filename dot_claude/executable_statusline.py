@@ -87,7 +87,6 @@ def rate_limit(key, label, fmt):
 
 model = ' '.join(filter(None, [
   val('model', 'display_name') or 'Claude',
-  val('effort', 'level'),
   val('fast_mode') and 'fast',
 ]))
 directory = os.path.basename(val('workspace', 'current_dir') or '')

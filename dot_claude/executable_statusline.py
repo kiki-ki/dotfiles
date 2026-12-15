@@ -5,12 +5,10 @@ from typing import Any
 
 R = '\033[0m'
 GRAY = '\033[38;2;110;118;129m'
-RED = '\033[31m'
 CYAN = '\033[36m'
 GREEN = '\033[32m'
 YELLOW = '\033[33m'
 MAGENTA = '\033[95m'
-REVIEW_COLORS = {'approved': GREEN, 'changes_requested': RED, 'pending': YELLOW, 'draft': GRAY}
 RINGS = ['○', '◔', '◑', '◕', '●']
 SEP = f' {GRAY}|{R} '
 
@@ -67,15 +65,6 @@ def val(*keys) -> Any:
   return d or 0
 
 
-def pr_info():
-  number = val('pr', 'number')
-  if not number:
-    return ''
-  state = val('pr', 'review_state')
-  label = f'#{number} {state}' if state else f'#{number}'
-  return f' \033]8;;{val("pr", "url") or ""}\033\\{REVIEW_COLORS.get(state, "")}{label}{R}\033]8;;\033\\'
-
-
 def rate_limit(key, label, fmt):
   pct = val('rate_limits', key, 'used_percentage')
   if not pct:
@@ -89,7 +78,7 @@ directory = os.path.basename(val('workspace', 'current_dir') or '')
 
 print(SEP.join([
   f'{MAGENTA}{val("model", "display_name") or "Claude"}{R}',
-  f'{CYAN}{directory}{R}{git_info()}{pr_info()}',
+  f'{CYAN}{directory}{R}{git_info()}',
   f'{GRAY}{fmt_duration(int(val("cost", "total_duration_ms")))}{R}',
 ]))
 

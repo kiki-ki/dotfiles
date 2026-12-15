@@ -1,0 +1,3 @@
+#!/bin/sh
+# mise puts ~/.local/bin ahead of this gh, so run the real one by its path to avoid calling this script again.
+exec ghtkn exec -e GH_TOKEN -- "$(mise which gh)" "$@"

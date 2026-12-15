@@ -18,7 +18,7 @@ Add CLI tools to [mise](dot_config/mise/config.toml), limited with `os` when onl
 
 ## GitHub authentication
 
-git and `gh` use tokens from [ghtkn](https://github.com/suzuki-shunsuke/ghtkn), which expire after 8 hours. Run `gha` to authenticate again.
+git and `gh` use tokens from [ghtkn](https://github.com/suzuki-shunsuke/ghtkn), which expire after 8 hours. Run `gha` to authenticate again. `gh` is wrapped by [a script](dot_local/bin/executable_gh) on `PATH`, not a shell function, so that programs outside the shell, such as Claude Code, get the token too.
 
 chezmoi creates `~/.config/ghtkn/ghtkn.yaml` only when it is missing. On a work machine, add the work app at the top of the file by hand, so that it stays out of this public repository. `gha` and `gh` then use the work app, so run `gha kiki-ki/write` and set `GHTKN_APP=kiki-ki/write` to work on personal repositories there.
 

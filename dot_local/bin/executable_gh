@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
 
-# mise puts ~/.local/bin ahead of this gh, so run the real one by its path to avoid calling this script again.
-gh=$(mise which gh)
+# Run the real gh by path, since this script shadows it, and look it up from $HOME so a mise.toml in the current directory cannot break it.
+gh=$(mise -C "$HOME" which gh)
 exec ghtkn exec -e GH_TOKEN -- "$gh" "$@"

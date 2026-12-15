@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json, sys, subprocess, os
 from datetime import datetime
+from typing import Any
 
 R = '\033[0m'
 DIM = '\033[38;2;110;118;129m'
@@ -24,24 +25,24 @@ def ring(label, pct):
   return f'{label} {gradient(pct)}{RINGS[min(int(pct / 25), 4)]} {round(pct)}%{R}'
 
 
-def run(cmd):
-  return subprocess.check_output(cmd, text=True, stderr=subprocess.DEVNULL).strip()
-
-
 def git_info():
   try:
-    run(['git', 'rev-parse', '--git-dir'])
+    out = subprocess.check_output(['git', 'status', '--porcelain=v2', '--branch'], text=True, stderr=subprocess.DEVNULL)
   except (subprocess.CalledProcessError, FileNotFoundError):
     return ''
-  branch = run(['git', 'branch', '--show-current'])
-  staged = run(['git', 'diff', '--cached', '--numstat'])
-  modified = run(['git', 'diff', '--numstat'])
+  branch, staged, modified = '', 0, 0
+  for line in out.splitlines():
+    if line.startswith('# branch.head '):
+      branch = line.removeprefix('# branch.head ')
+    elif line[0] in '12u':
+      staged += line[2] != '.'
+      modified += line[3] != '.'
   status = ''
   if staged:
-    status += f'{GREEN}+{len(staged.splitlines())}{R}'
+    status += f'{GREEN}+{staged}{R}'
   if modified:
-    status += f'{YELLOW}~{len(modified.splitlines())}{R}'
-  return f'#{branch}{R} {status}'
+    status += f'{YELLOW}~{modified}{R}'
+  return f'{CYAN}#{branch}{R}' + (f' {status}' if status else '')
 
 
 def fmt_duration(ms):
@@ -59,7 +60,7 @@ def fmt_duration(ms):
 data = json.load(sys.stdin)
 
 
-def val(*keys):
+def val(*keys) -> Any:
   d = data
   for k in keys:
     d = d.get(k, {}) if isinstance(d, dict) else {}
@@ -70,47 +71,36 @@ def pr_info():
   number = val('pr', 'number')
   if not number:
     return ''
-  state = val('pr', 'review_state') or ''
+  state = val('pr', 'review_state')
   label = f'#{number} {state}' if state else f'#{number}'
-  text = f'{REVIEW_COLORS.get(state, "")}{label}{R}'
-  url = val('pr', 'url')
-  if url:
-    text = f'\033]8;;{url}\033\\{text}\033]8;;\033\\'
-  return ' ' + text
+  return f' \033]8;;{val("pr", "url") or ""}\033\\{REVIEW_COLORS.get(state, "")}{label}{R}\033]8;;\033\\'
 
 
-def reset_time(value, fmt):
-  if not value:
-    return ''
-  try:
-    if isinstance(value, (int, float)):
-      at = datetime.fromtimestamp(value / 1000 if value > 1e12 else value)
-    else:
-      at = datetime.fromisoformat(str(value).replace('Z', '+00:00')).astimezone()
-  except (ValueError, OverflowError, OSError):
-    return ''
-  return f' {DIM}~{at.strftime(fmt)}{R}'
+def rate_limit(key, label, fmt):
+  pct = val('rate_limits', key, 'used_percentage')
+  if not pct:
+    return None
+  resets_at = val('rate_limits', key, 'resets_at')
+  reset = f' {DIM}~{datetime.fromtimestamp(resets_at).strftime(fmt)}{R}' if resets_at else ''
+  return ring(label, pct) + reset
 
 
-model = val('model', 'display_name') or 'Claude'
-effort = val('effort', 'level')
-if effort:
-  model += f' {effort}'
-if val('fast_mode'):
-  model += ' fast'
+model = ' '.join(filter(None, [
+  val('model', 'display_name') or 'Claude',
+  val('effort', 'level'),
+  val('fast_mode') and 'fast',
+]))
 directory = os.path.basename(val('workspace', 'current_dir') or '')
 
 print(SEP.join([
   f'{MAGENTA}{model}{R}',
-  f'{CYAN}{directory}{git_info()}{R}{pr_info()}',
-  f"{DIM}{fmt_duration(int(val('cost', 'total_duration_ms')))}{R}",
+  f'{CYAN}{directory}{R}{git_info()}{pr_info()}',
+  f'{DIM}{fmt_duration(int(val("cost", "total_duration_ms")))}{R}',
 ]))
 
-metrics = [ring('ctx', val('context_window', 'used_percentage'))]
-for key, label, fmt in [('five_hour', '5h', '%H:%M'), ('seven_day', '7d', '%-m/%-d')]:
-  pct = val('rate_limits', key, 'used_percentage')
-  if pct:
-    metrics.append(ring(label, pct) + reset_time(val('rate_limits', key, 'resets_at'), fmt))
-metrics.append(f'{DIM}${val("cost", "total_cost_usd"):.2f}{R}')
-
-print(SEP.join(metrics))
+print(SEP.join(filter(None, [
+  ring('ctx', val('context_window', 'used_percentage')),
+  rate_limit('five_hour', '5h', '%H:%M'),
+  rate_limit('seven_day', '7d', '%-m/%-d'),
+  f'{DIM}${val("cost", "total_cost_usd"):.2f}{R}',
+])))

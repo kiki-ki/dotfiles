@@ -185,6 +185,7 @@
   },
   "language": "Japanese",
   "preferredNotifChannel": "ghostty",
+  "skillListingBudgetFraction": 0.03,
   "attribution": {
     "sessionUrl": false
   },

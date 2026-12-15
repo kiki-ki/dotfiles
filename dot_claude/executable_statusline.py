@@ -85,10 +85,9 @@ def rate_limit(key, label, fmt):
   return ring(label, pct) + reset
 
 
-model = ' '.join(filter(None, [
-  val('model', 'display_name') or 'Claude',
-  val('fast_mode') and 'fast',
-]))
+model = val('model', 'display_name') or 'Claude'
+if val('fast_mode'):
+  model += ' fast'
 directory = os.path.basename(val('workspace', 'current_dir') or '')
 
 print(SEP.join([

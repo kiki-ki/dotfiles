@@ -85,13 +85,10 @@ def rate_limit(key, label, fmt):
   return ring(label, pct) + reset
 
 
-model = val('model', 'display_name') or 'Claude'
-if val('fast_mode'):
-  model += ' fast'
 directory = os.path.basename(val('workspace', 'current_dir') or '')
 
 print(SEP.join([
-  f'{MAGENTA}{model}{R}',
+  f'{MAGENTA}{val("model", "display_name") or "Claude"}{R}',
   f'{CYAN}{directory}{R}{git_info()}{pr_info()}',
   f'{DIM}{fmt_duration(int(val("cost", "total_duration_ms")))}{R}',
 ]))

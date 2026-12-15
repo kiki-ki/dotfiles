@@ -27,7 +27,7 @@ def ring(label, pct):
 
 def git_info():
   try:
-    out = subprocess.check_output(['git', 'status', '--porcelain=v2', '--branch'], text=True, stderr=subprocess.DEVNULL)
+    out = subprocess.check_output(['git', '--no-optional-locks', 'status', '--porcelain=v2', '--branch', '--untracked-files=no'], text=True, stderr=subprocess.DEVNULL)
   except (subprocess.CalledProcessError, FileNotFoundError):
     return ''
   branch, staged, modified = '', 0, 0

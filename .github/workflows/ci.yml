@@ -35,37 +35,40 @@ jobs:
         run: |
           "$HOME/.local/bin/chezmoi" --source . --destination "$(mktemp -d)" apply --dry-run
 
-  setup-runners:
-    name: Choose the setup runners
+  changes:
+    name: Detect changes to the macOS setup
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
     outputs:
-      runners: ${{ steps.choose.outputs.runners }}
+      macos: ${{ steps.filter.outputs.macos }}
     steps:
-      # Hosted macOS runners are scarce, so only PRs that touch what the macOS setup reads wait for one
-      - name: Add macOS for a PR that changes the setup
-        id: choose
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          runners='["ubuntu-latest","ubuntu-24.04-arm"]'
-          if [ -n "$PR" ]; then
-            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | .filename, .previous_filename // empty')
-            if grep -E '^(\.chezmoi[^/]*$|\.chezmoiscripts/|scripts/|dot_config/(Brewfile$|mise/|vscode/)|\.github/workflows/ci\.yml$)' <<< "$files"; then
-              runners='["ubuntu-latest","ubuntu-24.04-arm","macos-latest"]'
-            fi
-          fi
-          echo "runners=$runners" | tee -a "$GITHUB_OUTPUT"
+      # Hosted macOS runners are scarce, so only PRs that touch the macOS setup wait for one
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        if: github.event_name == 'pull_request'
+        with:
+          filters: |
+            macos:
+              - .chezmoiscripts/**
+              - scripts/**
+              - dot_config/Brewfile
+              - dot_config/mise/**
+              - dot_config/vscode/**
+              - .github/workflows/ci.yml
 
   setup:
     name: Setup on ${{ matrix.runner }}
-    needs: setup-runners
+    needs: changes
     strategy:
       fail-fast: false
       matrix:
-        runner: ${{ fromJSON(needs.setup-runners.outputs.runners) }}
+        runner:
+          - ubuntu-latest
+          - ubuntu-24.04-arm
+          - macos-latest
+        exclude:
+          - runner: ${{ needs.changes.outputs.macos != 'true' && 'macos-latest' || '' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     steps:
@@ -91,7 +94,7 @@ jobs:
   status-check:
     runs-on: ubuntu-latest
     if: always()
-    needs: [shellcheck, chezmoi, setup-runners, setup]
+    needs: [shellcheck, chezmoi, changes, setup]
     steps:
       - uses: kiki-ki/actions/status-check@e83b7572eeb1e592c8eea0d52460f87ea66987a5 # v1.0.0
         with:

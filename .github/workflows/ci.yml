@@ -43,10 +43,9 @@ jobs:
         runner:
           - ubuntu-latest
           - ubuntu-24.04-arm
-          - macos-latest
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
-    steps:
+    timeout-minutes: 10
+    steps: &setup-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install chezmoi
         run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
@@ -66,9 +65,17 @@ jobs:
         run: |
           "$HOME/.local/bin/chezmoi" --source . apply --force
 
+  setup-macos:
+    name: Setup on macos-latest
+    if: github.event_name == 'pull_request'
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps: *setup-steps
+
   status-check:
     runs-on: ubuntu-latest
     if: always()
+    # TODO: Move macos-latest back into the setup matrix once GitHub has enough macOS runners: https://github.com/orgs/community/discussions/211885
     needs: [shellcheck, chezmoi, setup]
     steps:
       - uses: kiki-ki/actions/status-check@e83b7572eeb1e592c8eea0d52460f87ea66987a5 # v1.0.0

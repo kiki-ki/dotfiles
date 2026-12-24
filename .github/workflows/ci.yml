@@ -35,15 +35,37 @@ jobs:
         run: |
           "$HOME/.local/bin/chezmoi" --source . --destination "$(mktemp -d)" apply --dry-run
 
+  setup-runners:
+    name: Choose the setup runners
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      runners: ${{ steps.choose.outputs.runners }}
+    steps:
+      # Hosted macOS runners are scarce, so only PRs that touch what the macOS setup reads wait for one
+      - name: Add macOS for a PR that changes the setup
+        id: choose
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          runners='["ubuntu-latest","ubuntu-24.04-arm"]'
+          if [ -n "$PR" ]; then
+            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[] | .filename, .previous_filename // empty')
+            if grep -E '^(\.chezmoi[^/]*$|\.chezmoiscripts/|scripts/|dot_config/(Brewfile$|mise/|vscode/)|\.github/workflows/ci\.yml$)' <<< "$files"; then
+              runners='["ubuntu-latest","ubuntu-24.04-arm","macos-latest"]'
+            fi
+          fi
+          echo "runners=$runners" | tee -a "$GITHUB_OUTPUT"
+
   setup:
     name: Setup on ${{ matrix.runner }}
+    needs: setup-runners
     strategy:
       fail-fast: false
       matrix:
-        runner:
-          - ubuntu-latest
-          - ubuntu-24.04-arm
-          - macos-latest
+        runner: ${{ fromJSON(needs.setup-runners.outputs.runners) }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
@@ -69,7 +91,7 @@ jobs:
   status-check:
     runs-on: ubuntu-latest
     if: always()
-    needs: [shellcheck, chezmoi, setup]
+    needs: [shellcheck, chezmoi, setup-runners, setup]
     steps:
       - uses: kiki-ki/actions/status-check@e83b7572eeb1e592c8eea0d52460f87ea66987a5 # v1.0.0
         with:

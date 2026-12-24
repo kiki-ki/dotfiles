@@ -187,6 +187,8 @@
   "preferredNotifChannel": "ghostty",
   "skillListingBudgetFraction": 0.03,
   "attribution": {
+    "commit": "",
+    "pr": "",
     "sessionUrl": false
   },
   "extraKnownMarketplaces": {

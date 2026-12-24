@@ -35,28 +35,6 @@ jobs:
         run: |
           "$HOME/.local/bin/chezmoi" --source . --destination "$(mktemp -d)" apply --dry-run
 
-  changes:
-    name: Detect changes to the macOS setup
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: read
-    outputs:
-      macos: ${{ steps.filter.outputs.macos }}
-    steps:
-      # Hosted macOS runners are scarce, so only PRs that touch the macOS setup wait for one
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: filter
-        if: github.event_name == 'pull_request'
-        with:
-          filters: |
-            macos:
-              - .chezmoiscripts/**
-              - scripts/**
-              - dot_config/Brewfile
-              - dot_config/mise/**
-              - dot_config/vscode/**
-              - .github/workflows/ci.yml
-
   setup:
     name: Setup on ${{ matrix.runner }}
     strategy:
@@ -89,8 +67,7 @@ jobs:
 
   setup-macos:
     name: Setup on macos-latest
-    needs: changes
-    if: needs.changes.outputs.macos == 'true'
+    if: github.event_name == 'pull_request'
     runs-on: macos-latest
     timeout-minutes: 10
     steps: *setup-steps
@@ -98,8 +75,8 @@ jobs:
   status-check:
     runs-on: ubuntu-latest
     if: always()
-    # TODO: Add setup-macos back, allowing it to be skipped, once GitHub has enough macOS runners: https://github.com/orgs/community/discussions/211885
-    needs: [shellcheck, chezmoi, changes, setup]
+    # TODO: Move macos-latest back into the setup matrix once GitHub has enough macOS runners: https://github.com/orgs/community/discussions/211885
+    needs: [shellcheck, chezmoi, setup]
     steps:
       - uses: kiki-ki/actions/status-check@e83b7572eeb1e592c8eea0d52460f87ea66987a5 # v1.0.0
         with:

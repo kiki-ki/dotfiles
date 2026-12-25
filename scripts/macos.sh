@@ -26,3 +26,4 @@ defaults write -g ApplePressAndHoldEnabled -bool false
 defaults write com.apple.finder AppleShowAllFiles -bool true
 defaults write com.apple.finder ShowStatusBar -bool true
 defaults write com.apple.finder ShowPathbar -bool true
+defaults write NSGlobalDomain AppleMenuBarVisibleInFullscreen -bool true

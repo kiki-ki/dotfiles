@@ -8,7 +8,7 @@
 
 ## {What}
 
-{Why}ため。 <!-- because -->
+Because {Why}.
 
-- {When}場合は、{How} <!-- if -->
-- {When}場合に限り、{How} <!-- only if -->
+- If {When}, {How}
+- Only if {When}, {How}

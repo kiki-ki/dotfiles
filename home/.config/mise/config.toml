@@ -5,6 +5,7 @@ disable_backends = ["asdf", "vfox"]
 lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 minimum_release_age = "3d"
+self_update.auto = true
 
 [env]
 _.path = ["~/.local/bin"]
@@ -40,7 +41,7 @@ python = "latest"
 
 [dotfile_groups.home]
 mode = "copy"
-exclude = [".config/mise", ".config/nvim/lazy-lock.json", ".DS_Store"]
+exclude = [".config/mise", ".DS_Store"]
 
 [dotfile_groups.home.entries]
 "~/.config/ghtkn/ghtkn.yaml" = { create_if_missing = true }

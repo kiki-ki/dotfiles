@@ -4,30 +4,29 @@ kiki-ki's dotfiles for macOS and Ubuntu, managed with [mise](https://mise.jdx.de
 
 ## Bootstrap
 
-On a new Mac, run `xcode-select --install` first, because cloning needs git.
+- On a new Mac, run `xcode-select --install` first, because cloning needs git.
+- On a machine you already use, back up your dotfiles first, because this overwrites them. Then move `~/.config/mise` aside.
 
 ```sh
 curl -fsSL https://mise.run | sh
 ~/.local/bin/mise bootstrap --from https://github.com/kiki-ki/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise
 ```
 
-If it stops because files already exist, back them up and add `--force-dotfiles`.
-
 ## Updating a machine
 
 ```sh
-mise -C ~ bootstrap --update --self-update
+mise bootstrap --update
 ```
 
-This updates mise, pulls this repository, then applies dotfiles, packages, and settings. In zsh, `dotup` does the same.
+This pulls this repository, then applies dotfiles, packages, and settings. In zsh, use `dotup`: it also removes files deleted here, and works from any directory.
 
 ## Changing dotfiles
 
-`home/` mirrors `$HOME`. Change files here, not in `$HOME`: `mise bootstrap` copies them there. These work differently:
+`home/` mirrors `$HOME`, and `mise bootstrap` copies it there. Work in a worktree and leave `~/.dotfiles` on `main` without changes, because `--update` can only fast-forward it.
 
 - `~/.config/mise` is a symlink into this repository, because `--update` finds the repository through it. [.gitignore](.gitignore) lists the only files to commit from it.
 - `~/.claude/settings.json` gets only the keys in this repository, because Claude Code writes to it too.
-- `lazy-lock.json` is not copied. `:Lazy update` writes to the one in `~/.dotfiles`, so commit it there.
+- After `:Lazy update` in Neovim, copy `~/.config/nvim/lazy-lock.json` into `home/` and commit it.
 
 ## Adding tools and packages
 

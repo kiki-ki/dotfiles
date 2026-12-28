@@ -28,7 +28,13 @@ mise bootstrap           # apply everything, including packages and macOS settin
 
 ## Adding tools
 
-Add CLI tools to [config.toml](home/.config/mise/config.toml), limited with `os` when only one OS needs them. Use [config.macos.toml](home/.config/mise/config.macos.toml) and [config.linux.toml](home/.config/mise/config.linux.toml) only for apps and for packages that mise cannot install as tools.
+Choose the file by where the tool is needed:
+
+- Both OSes: [config.toml](home/.config/mise/config.toml)
+- macOS only: [config.macos.toml](home/.config/mise/config.macos.toml)
+- Ubuntu only: [config.linux.toml](home/.config/mise/config.linux.toml)
+
+Add CLI tools under `[tools]`. Use `[bootstrap.packages]` only for apps and for what mise cannot install as a tool on that OS, such as eza on macOS.
 
 ## Machine-local settings
 

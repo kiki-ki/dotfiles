@@ -1,3 +1,6 @@
+[tools]
+"aqua:eza-community/eza" = "latest"
+
 [bootstrap.packages]
 "apt:build-essential" = "latest"
 "apt:curl" = "latest"

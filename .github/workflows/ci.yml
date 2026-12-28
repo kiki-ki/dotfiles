@@ -54,6 +54,10 @@ jobs:
         run: |
           "$HOME/.local/bin/mise" dot status --missing
           "$HOME/.local/bin/mise" install --dry-run-code
+      - name: Check the format of the mise config
+        env: *mise-env
+        run: |
+          "$HOME/.local/bin/mise" -C "$HOME" fmt --check --all
 
   setup-macos:
     name: Setup on macos-latest

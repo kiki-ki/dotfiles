@@ -11,16 +11,22 @@ curl -fsSL https://mise.run | sh
 
 If it stops because files already exist, back them up and add `--force-dotfiles`.
 
-## Changing dotfiles
-
-`home/` mirrors `$HOME`. Edit files there, then copy them into place:
+## Updating a machine
 
 ```sh
-mise dot diff
-mise dot apply           # --prune also removes files deleted from home/
+mise bootstrap --update
 ```
 
-`~/.config/mise` and `~/.config/nvim` are symlinks instead, so that what `mise use -g` and `:Lazy update` write lands in this repository.
+This pulls this repository, then applies dotfiles, packages, and settings.
+
+## Changing dotfiles
+
+`home/` mirrors `$HOME`, and its files are symlinked into place, so edits take effect at once. Keep `~/.dotfiles` on `main` and work on branches in a worktree.
+
+Run `mise dot apply` after adding or deleting a file, or after editing one that is not a symlink:
+
+- `~/.claude/settings.json`: Claude Code writes to it too, so only the keys in this repository are set.
+- `~/.config/karabiner/karabiner.json`: Karabiner-Elements does not notice changes through a symlink.
 
 ## Adding tools and packages
 
@@ -35,7 +41,7 @@ Prefer `[tools]`. Use `[bootstrap.packages]` for apps and for what mise cannot i
 ## Machine-local settings
 
 - zsh: put them in `~/.zshrc.local`.
-- Claude Code: add plugins with `/plugin`. `mise dot apply` overwrites only the keys in [settings.json](home/.claude/settings.json).
+- Claude Code: add plugins with `/plugin`.
 - ghtkn: on a work machine, add the work app at the top of `~/.config/ghtkn/ghtkn.yaml`. mise never overwrites this file. For personal repositories there, run `gha kiki-ki/write` and set `GHTKN_APP=kiki-ki/write`.
 
 ## GitHub authentication

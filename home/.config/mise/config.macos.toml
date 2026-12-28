@@ -22,7 +22,6 @@
 "brew-cask:visual-studio-code" = "latest"
 
 [dotfile_groups.vscode]
-mode = "copy"
 target = "~/Library/Application Support/Code/User"
 exclude = ["extensions.txt", "sync-extensions.sh", ".DS_Store"]
 

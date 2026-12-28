@@ -21,8 +21,6 @@ jobs:
         run: |
           shellcheck --version
           shellcheck vscode/sync-extensions.sh home/.config/git/hooks/pre-commit home/.local/bin/gh
-        env:
-          SHELLCHECK_OPTS: -e SC1090 -e SC1091 -e SC2155 -e SC3043
 
   setup:
     name: Setup on ${{ matrix.runner }}
@@ -55,7 +53,7 @@ jobs:
         env: *mise-env
         run: |
           "$HOME/.local/bin/mise" dot status --missing
-          "$HOME/.local/bin/mise" ls --missing
+          "$HOME/.local/bin/mise" install --dry-run-code
 
   setup-macos:
     name: Setup on macos-latest

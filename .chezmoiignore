@@ -1,9 +1,0 @@
-LICENSE
-README.md
-CLAUDE.md
-.git/
-.github/
-.gitignore
-scripts/
-.claude/skills/synced
-.config/nvim/lazy-lock.json

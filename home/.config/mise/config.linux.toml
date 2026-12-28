@@ -1,0 +1,16 @@
+[bootstrap.packages]
+"apt:build-essential" = "latest"
+"apt:curl" = "latest"
+"apt:file" = "latest"
+"apt:git" = "latest"
+"apt:gpg" = "latest"
+"apt:grep" = "latest"
+"apt:less" = "latest"
+"apt:lsof" = "latest"
+"apt:procps" = "latest"
+"apt:unzip" = "latest"
+"apt:vim" = "latest"
+"apt:zsh" = "latest"
+
+[bootstrap.user]
+login_shell = "zsh"

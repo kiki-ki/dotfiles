@@ -1,3 +1,5 @@
+min_version = "2026.12.14"
+
 [settings]
 disable_backends = ["asdf", "vfox"]
 lockfile = true
@@ -40,3 +42,15 @@ python = "latest"
 "github:seachicken/gh-poi" = { version = "latest", bin = "gh-poi" }
 "github:kiki-ki/go-qo" = "latest"
 "github:googleworkspace/cli" = { version = "latest", os = ["macos"] }
+
+[dotfile_groups.home]
+mode = "copy"
+exclude = [".config/mise", ".DS_Store"]
+
+[dotfile_groups.home.entries]
+# A symlink, so that :Lazy update writes lazy-lock.json into the repository
+"~/.config/nvim" = { mode = "symlink" }
+# Work machines add their own app to this file, so never overwrite it
+"~/.config/ghtkn/ghtkn.yaml" = { mode = "copy", create_if_missing = true }
+# Sets only the keys in the source, because Claude Code writes to this file too
+"~/.claude/settings.json/shared" = { merge = true }

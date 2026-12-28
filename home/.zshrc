@@ -6,7 +6,12 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 ### Init ###
 
-[ -f /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -d /opt/homebrew/bin ]; then
+  # mise installs formulae here without installing Homebrew itself
+  export PATH="/opt/homebrew/bin:$PATH"
+fi
 
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"

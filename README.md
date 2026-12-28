@@ -9,49 +9,43 @@ curl -fsSL https://mise.run | sh
 ~/.local/bin/mise bootstrap --from https://github.com/kiki-ki/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise
 ```
 
-The checkout must be at `~/.dotfiles`. If files already exist where links go, bootstrap stops and lists them. Back them up, then add `--force-dotfiles`.
+If it stops because files already exist, back them up and add `--force-dotfiles`.
 
-## Daily use
+## Changing dotfiles
 
-`home/` mirrors `$HOME`. Its files are copied into place, so a change takes effect only after an apply:
+`home/` mirrors `$HOME`. Edit files there, then copy them into place:
 
 ```sh
-mise dot diff            # show what would change
-mise dot apply           # copy the files
-mise dot apply --prune   # also remove files deleted from this repository
-mise bootstrap           # apply everything, including packages and macOS settings
+mise dot diff
+mise dot apply           # --prune also removes files deleted from home/
 ```
 
-`~/.config/mise` and `~/.config/nvim` are links into the checkout instead, because `mise use -g` and `:Lazy update` write files there that belong in this repository. Switching branches in `~/.dotfiles` therefore changes them at once.
+`~/.config/mise` and `~/.config/nvim` are symlinks instead, so that what `mise use -g` and `:Lazy update` write lands in this repository.
 
-`vscode/` is copied to VS Code's user directory on macOS.
+## Adding tools and packages
 
-## Adding tools
+Add them to the file for the OS that needs them, then run `mise bootstrap`:
 
-Choose the file by where the tool is needed:
+- Both: [config.toml](home/.config/mise/config.toml)
+- macOS: [config.macos.toml](home/.config/mise/config.macos.toml)
+- Linux: [config.linux.toml](home/.config/mise/config.linux.toml)
 
-- Both OSes: [config.toml](home/.config/mise/config.toml)
-- macOS only: [config.macos.toml](home/.config/mise/config.macos.toml)
-- Linux only: [config.linux.toml](home/.config/mise/config.linux.toml)
-
-Add CLI tools under `[tools]`. Use `[bootstrap.packages]` only for apps and for what mise cannot install as a tool on that OS, such as eza on macOS.
+Prefer `[tools]`. Use `[bootstrap.packages]` for apps and for what mise cannot install as a tool. VS Code extensions go in [extensions.txt](vscode/extensions.txt).
 
 ## Machine-local settings
 
-`.zshrc` sources `~/.zshrc.local` at the end if it exists. It is not tracked here.
+- zsh: put them in `~/.zshrc.local`.
+- Claude Code: add plugins with `/plugin`. `mise dot apply` overwrites only the keys in [settings.json](home/.claude/settings.json).
+- ghtkn: on a work machine, add the work app at the top of `~/.config/ghtkn/ghtkn.yaml`. mise never overwrites this file. For personal repositories there, run `gha kiki-ki/write` and set `GHTKN_APP=kiki-ki/write`.
 
 ## GitHub authentication
 
-git and `gh` use tokens from [ghtkn](https://github.com/suzuki-shunsuke/ghtkn), which expire after 8 hours. Run `gha` to authenticate again. `gh` runs through [a wrapper script](home/.local/bin/gh) on `PATH`, so that programs not started from zsh, such as Claude Code, get the token too.
+git and `gh` use [ghtkn](https://github.com/suzuki-shunsuke/ghtkn) tokens, which expire after 8 hours. Run `gha` to renew them.
 
-mise creates `~/.config/ghtkn/ghtkn.yaml` only when it is missing. On a work machine, add the work app at the top of the file by hand, so that it stays out of this public repository. `gha` and `gh` then use the work app, so run `gha kiki-ki/write` and set `GHTKN_APP=kiki-ki/write` to work on personal repositories there.
+## Adding a Claude Code plugin to every machine
 
-## Claude Code settings
+List it in `enabledPlugins` of [settings.json](home/.claude/settings.json), then on each machine:
 
-`mise dot apply` sets the keys in [settings.json](home/.claude/settings.json) in `~/.claude/settings.json`. Arrays such as `permissions.allow` are replaced as a whole. Keys that only the live file has are left alone, so plugins added with `/plugin` on one machine stay, and a key deleted from this repository stays there until you remove it by hand.
-
-To add a plugin to every machine, list it in `enabledPlugins` of settings.json, then on each machine:
-
-1. For a plugin from a marketplace in `extraKnownMarketplaces`, such as [kikit](https://github.com/kiki-ki/kikit), run `claude plugin marketplace add <owner>/<repo>` first. The `claude plugin` CLI does not see the marketplace until then.
+1. If its marketplace is new to the machine, run `claude plugin marketplace add <owner>/<repo>`.
 2. Run `mise dot apply`.
 3. Run `/plugin install <plugin>@<marketplace>`.

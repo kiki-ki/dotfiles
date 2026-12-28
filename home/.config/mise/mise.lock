@@ -134,21 +134,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-arm64"
 url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455431"
 
-[[tools."aqua:eza-community/eza"]]
-version = "0.23.5"
-backend = "aqua:eza-community/eza"
-specifiers = ["latest"]
-
-[tools."aqua:eza-community/eza"."platforms.linux-arm64"]
-checksum = "sha256:40b87ae8628aa2ff0f0d2dc24ab52f689631366385c3da630bae745671fd71ec"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/eza-community/eza/releases/assets/471228867"
-
-[tools."aqua:eza-community/eza"."platforms.linux-x64"]
-checksum = "sha256:35c70c5c43c29108075e58b893234c67ef585f0b53a7eaf8e9e7d4eec9f339b4"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/eza-community/eza/releases/assets/471228887"
-
 [[tools."aqua:gitleaks/gitleaks"]]
 version = "8.30.1"
 backend = "aqua:gitleaks/gitleaks"
@@ -237,25 +222,6 @@ checksum = "sha256:f081dc20c9f255b9ad1d4258f4b0cbb62a394783047202c0782f9c1497de1
 checksum_source = "mise-versions"
 url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721172"
-
-[[tools."aqua:koalaman/shellcheck"]]
-version = "0.12.0"
-backend = "aqua:koalaman/shellcheck"
-specifiers = ["latest"]
-
-[tools."aqua:koalaman/shellcheck"."platforms.macos-arm64"]
-checksum = "sha256:4ea9ce683eb2a3350fb87940161b0c2c15e5d98dff3f410860401c9c9664c11a"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
-
-[[tools."aqua:kubernetes/kubectl"]]
-version = "1.37.3"
-backend = "aqua:kubernetes/kubectl"
-specifiers = ["latest"]
-
-[tools."aqua:kubernetes/kubectl"."platforms.macos-arm64"]
-checksum = "sha256:7ac1234e7731e902e5ab2153e2ed29bbe7abddd7b0be5ffd94afb7df47da8f27"
-url = "https://dl.k8s.io/v1.37.3/bin/darwin/arm64/kubectl"
 
 [[tools."aqua:neovim/neovim"]]
 version = "0.13.0"
@@ -372,16 +338,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/starship/starship/releases/assets/907013563"
 
-[[tools."aqua:stern/stern"]]
-version = "1.35.0"
-backend = "aqua:stern/stern"
-specifiers = ["latest"]
-
-[tools."aqua:stern/stern"."platforms.macos-arm64"]
-checksum = "sha256:951ba00a33ea09b9e64c8ab7b71443b9be4d65f6f6c91b184fbec6d684d9dd0a"
-url = "https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/stern/stern/releases/assets/666034869"
-
 [[tools."aqua:suzuki-shunsuke/ghtkn"]]
 version = "0.4.3"
 backend = "aqua:suzuki-shunsuke/ghtkn"
@@ -403,17 +359,6 @@ provenance = "github-attestations"
 checksum = "sha256:9ed2f1e9b191d4e5161841d8b7d173a96d217ac5ae79be100ec5dcd4ddeb5197"
 url = "https://github.com/suzuki-shunsuke/ghtkn/releases/download/v0.4.3/ghtkn_darwin_arm64.tar.gz"
 url_api = "https://api.github.com/repos/suzuki-shunsuke/ghtkn/releases/assets/678521153"
-provenance = "github-attestations"
-
-[[tools."github:googleworkspace/cli"]]
-version = "0.22.5"
-backend = "github:googleworkspace/cli"
-specifiers = ["latest"]
-
-[tools."github:googleworkspace/cli"."platforms.macos-arm64"]
-checksum = "sha256:1d2a9ffd5bc9b2c2c4b48630daf082fad13d9e57d741988a2c248eed562f7dac"
-url = "https://github.com/googleworkspace/cli/releases/download/v0.22.5/google-workspace-cli-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/googleworkspace/cli/releases/assets/385726972"
 provenance = "github-attestations"
 
 [[tools."github:kiki-ki/go-qo"]]

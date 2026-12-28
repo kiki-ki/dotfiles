@@ -3,6 +3,8 @@ disable_backends = ["asdf", "vfox"]
 lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 minimum_release_age = "3d"
+self_update.auto = true
+write_targets.tools = "~/.config/mise/config.local.toml"
 
 [env]
 _.path = ["~/.local/bin"]
@@ -32,11 +34,21 @@ python = "latest"
 "aqua:jqlang/jq" = "latest"
 "aqua:aws/aws-cli" = "latest"
 "aqua:astral-sh/uv" = "latest"
-"aqua:eza-community/eza" = { version = "latest", os = ["linux"] }
-"aqua:koalaman/shellcheck" = { version = "latest", os = ["macos"] }
-"aqua:kubernetes/kubectl" = { version = "latest", os = ["macos"] }
-"aqua:stern/stern" = { version = "latest", os = ["macos"] }
 
 "github:seachicken/gh-poi" = { version = "latest", bin = "gh-poi" }
 "github:kiki-ki/go-qo" = "latest"
-"github:googleworkspace/cli" = { version = "latest", os = ["macos"] }
+
+[dotfile_groups.home]
+mode = "copy"
+exclude = [".config/mise", ".DS_Store"]
+
+[dotfile_groups.home.entries]
+"~/.config/ghtkn/ghtkn.yaml" = { create_if_missing = true }
+"~/.claude/settings.json/shared" = { merge = true, prune = true }
+
+[tasks.bootstrap]
+depends = ["dotfiles:*"]
+
+[tasks."dotfiles:claude"]
+shell = "bash -euo pipefail -c"
+run = "command -v claude || curl --proto '=https' --tlsv1.2 -fsSL https://claude.ai/install.sh | bash"

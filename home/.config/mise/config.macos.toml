@@ -1,0 +1,46 @@
+[tools]
+"aqua:koalaman/shellcheck" = "latest"
+"aqua:kubernetes/kubectl" = "latest"
+"aqua:stern/stern" = "latest"
+"github:googleworkspace/cli" = "latest"
+
+[bootstrap.packages]
+"brew:eza" = "latest"
+"brew:grep" = "latest"
+"brew:less" = "latest"
+"brew:tree" = "latest"
+
+"brew-cask:ankerwork" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:clipy" = "latest"
+"brew-cask:gcloud-cli" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:karabiner-elements" = "latest"
+"brew-cask:ngrok" = "latest"
+"brew-cask:tableplus" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+
+[dotfile_groups.vscode]
+mode = "copy"
+target = "~/Library/Application Support/Code/User"
+exclude = ["extensions.txt", "sync-extensions.sh", ".DS_Store"]
+
+[bootstrap.settings.macos.finder]
+show_all_files = true
+show_status_bar = true
+show_pathbar = true
+
+[bootstrap.settings.macos.keyboard]
+automatic_capitalization = false
+press_and_hold = false
+
+[bootstrap.settings.macos.defaults]
+NSGlobalDomain = { AppleShowAllExtensions = true, AppleMenuBarVisibleInFullscreen = true }
+
+[bootstrap.hooks]
+post-defaults = "chflags nohidden ~/Library"
+
+[tasks."dotfiles:vscode-extensions"]
+wait_for = ["dotfiles:claude"]
+run = "~/.dotfiles/vscode/sync-extensions.sh"

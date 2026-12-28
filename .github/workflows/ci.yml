@@ -20,20 +20,7 @@ jobs:
       - name: Run ShellCheck
         run: |
           shellcheck --version
-          git ls-files -z '*.sh' '*.bash' | xargs -0 shellcheck
-        env:
-          SHELLCHECK_OPTS: -e SC1090 -e SC1091 -e SC2155 -e SC3043
-
-  chezmoi:
-    name: chezmoi
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install chezmoi
-        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
-      - name: Check the source state renders and applies
-        run: |
-          "$HOME/.local/bin/chezmoi" --source . --destination "$(mktemp -d)" apply --dry-run
+          git ls-files -z '*.sh' home/.config/git/hooks home/.local/bin | xargs -0 shellcheck
 
   setup:
     name: Setup on ${{ matrix.runner }}
@@ -47,23 +34,30 @@ jobs:
     timeout-minutes: 10
     steps: &setup-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install chezmoi
-        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
-      - name: Check that the formulae and casks exist, and skip installing them
-        if: runner.os == 'macOS'
-        run: |
-          formulae=$(brew bundle list --formula --file=dot_config/Brewfile | tr '\n' ' ')
-          brew info --formula $formulae > /dev/null
-          echo "HOMEBREW_BUNDLE_BREW_SKIP=$formulae" >> "$GITHUB_ENV"
-          casks=$(brew bundle list --cask --file=dot_config/Brewfile | tr '\n' ' ')
-          brew info --cask $casks > /dev/null
-          echo "HOMEBREW_BUNDLE_CASK_SKIP=$casks" >> "$GITHUB_ENV"
-      - name: Apply to $HOME, running the setup script as on a fresh machine
-        env:
+      - name: Install mise
+        run: curl --proto '=https' --tlsv1.2 -fsSL https://mise.run | sh
+      - name: Bootstrap $HOME as on a fresh machine
+        env: &mise-env
           # Avoids the unauthenticated GitHub API rate limit in mise's aqua and github backends
           GITHUB_TOKEN: ${{ github.token }}
+          SKIP_APP_INSTALLS: ${{ runner.os == 'macOS' && '--skip=packages,task' || '' }}
         run: |
-          "$HOME/.local/bin/chezmoi" --source . apply --force
+          "$HOME/.local/bin/mise" bootstrap --yes --update $SKIP_APP_INSTALLS \
+            --from "$GITHUB_WORKSPACE" --from-dir "$HOME/.dotfiles" --config-dir home/.config/mise
+      - name: Check that the formulae and casks resolve
+        if: runner.os == 'macOS'
+        env: *mise-env
+        run: |
+          "$HOME/.local/bin/mise" bootstrap --only packages --dry-run
+      - name: Check that nothing is left to apply
+        env: *mise-env
+        run: |
+          "$HOME/.local/bin/mise" dot status --missing
+          "$HOME/.local/bin/mise" install --dry-run-code
+      - name: Check the format of the mise config
+        env: *mise-env
+        run: |
+          "$HOME/.local/bin/mise" -C "$HOME" fmt --check --all
 
   setup-macos:
     name: Setup on macos-latest
@@ -76,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     if: always()
     # TODO: Move macos-latest back into the setup matrix once GitHub has enough macOS runners: https://github.com/orgs/community/discussions/211885
-    needs: [shellcheck, chezmoi, setup]
+    needs: [shellcheck, setup]
     steps:
       - uses: kiki-ki/actions/status-check@e83b7572eeb1e592c8eea0d52460f87ea66987a5 # v1.0.0
         with:

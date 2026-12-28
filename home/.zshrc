@@ -6,7 +6,8 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 ### Init ###
 
-[ -f /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+path=(/opt/homebrew/{bin,sbin}(N) $path)
+fpath=(/opt/homebrew/share/zsh/site-functions(N) $fpath)
 
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
@@ -106,6 +107,9 @@ alias gcp="git cherry-pick"
 
 # ghtkn
 alias gha="ghtkn auth"
+
+# mise
+alias dotup="mise -C ~ bootstrap --update --prune-dotfiles"
 
 # docker
 alias d="docker"

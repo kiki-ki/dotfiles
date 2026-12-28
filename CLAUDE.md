@@ -2,5 +2,5 @@
 
 @README.md
 
-- After editing source files, run `chezmoi apply <target>` for the files you changed.
-- Claude Code skills live in the [kikit](https://github.com/kiki-ki/kikit) plugin, not in this repository. This repository only enables the plugin in the settings template.
+- Never edit the copies in `$HOME`. Edit `home/` and `vscode/` in this repository.
+- Claude Code skills live in the [kikit](https://github.com/kiki-ki/kikit) plugin, not in this repository.

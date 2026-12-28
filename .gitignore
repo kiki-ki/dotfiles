@@ -1,1 +1,10 @@
-.claude
+/.claude
+.DS_Store
+/home/.config/mise/*
+!/home/.config/mise/config.toml
+!/home/.config/mise/config.macos.toml
+!/home/.config/mise/config.linux.toml
+!/home/.config/mise/miserc.toml
+!/home/.config/mise/mise.lock
+!/home/.config/mise/mise.macos.lock
+!/home/.config/mise/mise.linux.lock

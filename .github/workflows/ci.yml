@@ -42,10 +42,9 @@ jobs:
         env: &mise-env
           # Avoids the unauthenticated GitHub API rate limit in mise's aqua and github backends
           GITHUB_TOKEN: ${{ github.token }}
-          # Installing the apps takes too long, and the task needs VS Code
-          SKIP: ${{ runner.os == 'macOS' && '--skip=packages,task' || '' }}
+          SKIP_APP_INSTALLS: ${{ runner.os == 'macOS' && '--skip=packages,task' || '' }}
         run: |
-          "$HOME/.local/bin/mise" bootstrap --yes --force-dotfiles $SKIP \
+          "$HOME/.local/bin/mise" bootstrap --yes --force-dotfiles $SKIP_APP_INSTALLS \
             --from "$GITHUB_WORKSPACE" --from-dir "$HOME/.dotfiles" --config-dir home/.config/mise
       - name: Check that the formulae and casks resolve
         if: runner.os == 'macOS'

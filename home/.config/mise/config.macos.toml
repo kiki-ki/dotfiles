@@ -40,5 +40,5 @@ NSGlobalDomain = { AppleShowAllExtensions = true, AppleMenuBarVisibleInFullscree
 [bootstrap.hooks]
 post-defaults = "chflags nohidden ~/Library"
 
-[tasks."setup:vscode-extensions"]
+[tasks."dotfiles:vscode-extensions"]
 run = "~/.dotfiles/vscode/sync-extensions.sh"

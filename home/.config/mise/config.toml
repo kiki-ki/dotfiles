@@ -48,8 +48,8 @@ exclude = [".config/mise", ".DS_Store"]
 "~/.claude/settings.json/shared" = { merge = true }
 
 [tasks.bootstrap]
-depends = ["setup:*"]
+depends = ["dotfiles:*"]
 
-[tasks."setup:claude"]
+[tasks."dotfiles:claude"]
 shell = "bash -euo pipefail -c"
 run = "command -v claude || curl --proto '=https' --tlsv1.2 -fsSL https://claude.ai/install.sh | bash"

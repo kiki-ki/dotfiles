@@ -16,19 +16,18 @@ If it stops because files already exist, back them up and add `--force-dotfiles`
 ## Updating a machine
 
 ```sh
-mise bootstrap --update --self-update
+mise -C ~ bootstrap --update --self-update
 ```
 
 This updates mise, pulls this repository, then applies dotfiles, packages, and settings. In zsh, `dotup` does the same.
 
 ## Changing dotfiles
 
-`home/` mirrors `$HOME`, and its files are symlinked into place, so edits take effect at once. Keep `~/.dotfiles` on `main` and work on branches in a worktree.
+`home/` mirrors `$HOME`. Change files here, not in `$HOME`: `mise bootstrap` copies them there. These work differently:
 
-Run `mise dot apply` after adding or deleting a file, or after editing one that is not a symlink:
-
-- `~/.claude/settings.json`: Claude Code writes to it too, so only the keys in this repository are set. A key deleted here stays on each machine until you remove it by hand.
-- `~/.config/karabiner/karabiner.json`: Karabiner-Elements does not notice changes through a symlink.
+- `~/.config/mise` is a symlink into this repository, because `--update` finds the repository through it. [.gitignore](.gitignore) lists the only files to commit from it.
+- `~/.claude/settings.json` gets only the keys in this repository, because Claude Code writes to it too.
+- `lazy-lock.json` is not copied. `:Lazy update` writes to the one in `~/.dotfiles`, so commit it there.
 
 ## Adding tools and packages
 

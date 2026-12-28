@@ -1,4 +1,4 @@
-min_version = "2026.12.14"
+min_version = "2026.12.19"
 
 [settings]
 disable_backends = ["asdf", "vfox"]
@@ -39,13 +39,12 @@ python = "latest"
 "github:kiki-ki/go-qo" = "latest"
 
 [dotfile_groups.home]
-exclude = [".config/mise", ".DS_Store"]
+mode = "copy"
+exclude = [".config/mise", ".config/nvim/lazy-lock.json", ".DS_Store"]
 
 [dotfile_groups.home.entries]
-"~/.config/nvim" = { mode = "symlink" }
-"~/.config/karabiner/karabiner.json" = { mode = "copy" }
-"~/.config/ghtkn/ghtkn.yaml" = { mode = "copy", create_if_missing = true }
-"~/.claude/settings.json/shared" = { merge = true }
+"~/.config/ghtkn/ghtkn.yaml" = { create_if_missing = true }
+"~/.claude/settings.json/shared" = { merge = true, prune = true }
 
 [tasks.bootstrap]
 depends = ["dotfiles:*"]

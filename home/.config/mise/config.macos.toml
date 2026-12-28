@@ -22,6 +22,7 @@
 "brew-cask:visual-studio-code" = "latest"
 
 [dotfile_groups.vscode]
+mode = "copy"
 target = "~/Library/Application Support/Code/User"
 exclude = ["extensions.txt", "sync-extensions.sh", ".DS_Store"]
 
@@ -41,4 +42,5 @@ NSGlobalDomain = { AppleShowAllExtensions = true, AppleMenuBarVisibleInFullscree
 post-defaults = "chflags nohidden ~/Library"
 
 [tasks."dotfiles:vscode-extensions"]
+wait_for = ["dotfiles:claude"]
 run = "~/.dotfiles/vscode/sync-extensions.sh"

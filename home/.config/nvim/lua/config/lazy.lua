@@ -13,6 +13,7 @@ require("lazy").setup({
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
     { import = "plugins" },
   },
+  lockfile = vim.fn.expand("~/.dotfiles/home/.config/nvim/lazy-lock.json"),
   install = { colorscheme = { "github_dark_default", "habamax" } },
   checker = { enabled = true, notify = false },
 })

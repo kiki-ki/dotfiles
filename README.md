@@ -32,7 +32,7 @@ Choose the file by where the tool is needed:
 
 - Both OSes: [config.toml](home/.config/mise/config.toml)
 - macOS only: [config.macos.toml](home/.config/mise/config.macos.toml)
-- Ubuntu only: [config.linux.toml](home/.config/mise/config.linux.toml)
+- Linux only: [config.linux.toml](home/.config/mise/config.linux.toml)
 
 Add CLI tools under `[tools]`. Use `[bootstrap.packages]` only for apps and for what mise cannot install as a tool on that OS, such as eza on macOS.
 

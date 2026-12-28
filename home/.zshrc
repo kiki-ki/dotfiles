@@ -108,6 +108,9 @@ alias gcp="git cherry-pick"
 # ghtkn
 alias gha="ghtkn auth"
 
+# mise
+alias dotup="mise bootstrap --update --self-update"
+
 # docker
 alias d="docker"
 alias dc="docker compose"

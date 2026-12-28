@@ -19,7 +19,7 @@ If it stops because files already exist, back them up and add `--force-dotfiles`
 mise bootstrap --update --self-update
 ```
 
-This updates mise, pulls this repository, then applies dotfiles, packages, and settings.
+This updates mise, pulls this repository, then applies dotfiles, packages, and settings. In zsh, `dotup` does the same.
 
 ## Changing dotfiles
 

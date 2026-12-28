@@ -20,7 +20,7 @@ jobs:
       - name: Run ShellCheck
         run: |
           shellcheck --version
-          shellcheck home/.config/mise/tasks/bootstrap home/.config/git/hooks/pre-commit home/.local/bin/gh
+          shellcheck vscode/sync-extensions.sh home/.config/git/hooks/pre-commit home/.local/bin/gh
         env:
           SHELLCHECK_OPTS: -e SC1090 -e SC1091 -e SC2155 -e SC3043
 

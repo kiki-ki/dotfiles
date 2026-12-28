@@ -1,20 +1,9 @@
 #!/usr/bin/env bash
-#MISE description="Set up what mise bootstrap cannot declare"
 set -euo pipefail
 
-export PATH="$HOME/.local/bin:$PATH:/opt/homebrew/bin"
+export PATH="$PATH:/opt/homebrew/bin"
 
-if ! command -v claude >/dev/null 2>&1; then
-  curl --proto '=https' --tlsv1.2 -fsSL https://claude.ai/install.sh | bash
-fi
-
-if [ "$(uname)" != "Darwin" ]; then
-  exit 0
-fi
-
-chflags nohidden ~/Library
-
-wanted=$(sort "$HOME/.dotfiles/vscode/extensions.txt")
+wanted=$(sort "$(dirname "$0")/extensions.txt")
 installed=$(code --list-extensions | tr '[:upper:]' '[:lower:]' | sort)
 
 comm -23 <(echo "$wanted") <(echo "$installed") | while read -r extension; do

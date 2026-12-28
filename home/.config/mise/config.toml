@@ -46,3 +46,10 @@ exclude = [".config/mise", ".DS_Store"]
 "~/.config/nvim" = { mode = "symlink" }
 "~/.config/ghtkn/ghtkn.yaml" = { mode = "copy", create_if_missing = true }
 "~/.claude/settings.json/shared" = { merge = true }
+
+[tasks.bootstrap]
+depends = ["setup:*"]
+
+[tasks."setup:claude"]
+shell = "bash -euo pipefail -c"
+run = "command -v claude || curl --proto '=https' --tlsv1.2 -fsSL https://claude.ai/install.sh | bash"

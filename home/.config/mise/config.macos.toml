@@ -24,7 +24,7 @@
 [dotfile_groups.vscode]
 mode = "copy"
 target = "~/Library/Application Support/Code/User"
-exclude = ["extensions.txt", ".DS_Store"]
+exclude = ["extensions.txt", "sync-extensions.sh", ".DS_Store"]
 
 [bootstrap.settings.macos.finder]
 show_all_files = true
@@ -37,3 +37,9 @@ press_and_hold = false
 
 [bootstrap.settings.macos.defaults]
 NSGlobalDomain = { AppleShowAllExtensions = true, AppleMenuBarVisibleInFullscreen = true }
+
+[bootstrap.hooks]
+post-defaults = "chflags nohidden ~/Library"
+
+[tasks."setup:vscode-extensions"]
+run = "~/.dotfiles/vscode/sync-extensions.sh"

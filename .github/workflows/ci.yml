@@ -42,7 +42,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           SKIP_APP_INSTALLS: ${{ runner.os == 'macOS' && '--skip=packages,task' || '' }}
         run: |
-          "$HOME/.local/bin/mise" bootstrap --yes $SKIP_APP_INSTALLS \
+          "$HOME/.local/bin/mise" bootstrap --yes --update $SKIP_APP_INSTALLS \
             --from "$GITHUB_WORKSPACE" --from-dir "$HOME/.dotfiles" --config-dir home/.config/mise
       - name: Check that the formulae and casks resolve
         if: runner.os == 'macOS'

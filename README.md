@@ -9,7 +9,7 @@ kiki-ki's dotfiles for macOS and Ubuntu, managed with [mise](https://mise.jdx.de
 
 ```sh
 curl -fsSL https://mise.run | sh
-~/.local/bin/mise bootstrap --from https://github.com/kiki-ki/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise
+~/.local/bin/mise bootstrap --update --from https://github.com/kiki-ki/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise
 ```
 
 ## Updating a machine

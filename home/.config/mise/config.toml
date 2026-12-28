@@ -4,6 +4,7 @@ lockfile = true
 lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 minimum_release_age = "3d"
 self_update.auto = true
+write_targets.tools = "~/.config/mise/config.local.toml"
 
 [env]
 _.path = ["~/.local/bin"]

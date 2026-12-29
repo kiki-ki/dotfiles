@@ -384,6 +384,29 @@ url = "https://github.com/kiki-ki/go-qo/releases/download/v0.5.3/qo_0.5.3_darwin
 url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/803556714"
 provenance = "github-attestations"
 
+[[tools."github:kiki-ki/katanuki"]]
+version = "0.1.0"
+backend = "github:kiki-ki/katanuki"
+specifiers = ["latest"]
+
+[tools."github:kiki-ki/katanuki"."platforms.linux-arm64"]
+checksum = "sha256:d4a29cff6269400f669d13544d24f77bfc821a4e5fc1cba781354ea45ea25b4f"
+url = "https://github.com/kiki-ki/katanuki/releases/download/v0.1.0/katanuki_0.1.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/963168103"
+provenance = "github-attestations"
+
+[tools."github:kiki-ki/katanuki"."platforms.linux-x64"]
+checksum = "sha256:3bf4a39fd969a5c0e9babd19c36124c29fcfe866ef5dff4ceb835c0e7135440d"
+url = "https://github.com/kiki-ki/katanuki/releases/download/v0.1.0/katanuki_0.1.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/963168105"
+provenance = "github-attestations"
+
+[tools."github:kiki-ki/katanuki"."platforms.macos-arm64"]
+checksum = "sha256:bcd11885b97bab514b5f580ccf4e587170e54c2be5faef9ec66ae636495676e2"
+url = "https://github.com/kiki-ki/katanuki/releases/download/v0.1.0/katanuki_0.1.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/963168107"
+provenance = "github-attestations"
+
 [[tools."github:seachicken/gh-poi"]]
 version = "0.18.8"
 backend = "github:seachicken/gh-poi"

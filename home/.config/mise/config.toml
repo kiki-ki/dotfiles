@@ -37,6 +37,7 @@ python = "latest"
 
 "github:seachicken/gh-poi" = { version = "latest", bin = "gh-poi" }
 "github:kiki-ki/go-qo" = "latest"
+"github:kiki-ki/katanuki" = "latest"
 
 [dotfile_groups.home]
 mode = "copy"

@@ -36,7 +36,7 @@ Add them to the file for the OS that needs them, then run `mise bootstrap`:
 - macOS: [config.macos.toml](home/.config/mise/config.macos.toml)
 - Linux: [config.linux.toml](home/.config/mise/config.linux.toml)
 
-Prefer `[tools]`. Use `[bootstrap.packages]` for apps and for what mise cannot install as a tool. VS Code extensions go in [extensions.txt](vscode/extensions.txt).
+Prefer `[tools]`. Use `[bootstrap.packages]` for apps and for what mise cannot install as a tool.
 
 ## Machine-local settings
 

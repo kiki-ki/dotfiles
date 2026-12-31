@@ -19,12 +19,6 @@
 "brew-cask:karabiner-elements" = "latest"
 "brew-cask:ngrok" = "latest"
 "brew-cask:tableplus" = "latest"
-"brew-cask:visual-studio-code" = "latest"
-
-[dotfile_groups.vscode]
-mode = "copy"
-target = "~/Library/Application Support/Code/User"
-exclude = ["extensions.txt", "sync-extensions.sh", ".DS_Store"]
 
 [bootstrap.settings.macos.finder]
 show_all_files = true
@@ -40,7 +34,3 @@ NSGlobalDomain = { AppleShowAllExtensions = true, AppleMenuBarVisibleInFullscree
 
 [bootstrap.hooks]
 post-defaults = "chflags nohidden ~/Library"
-
-[tasks."dotfiles:vscode-extensions"]
-wait_for = ["dotfiles:claude"]
-run = "~/.dotfiles/vscode/sync-extensions.sh"

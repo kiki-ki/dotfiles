@@ -3,6 +3,8 @@ vim.opt.listchars = { tab = "»-", trail = "·", extends = "»", precedes = "«"
 vim.opt.relativenumber = false
 vim.opt.conceallevel = 0
 
+vim.g.lazyvim_ts_lsp = "tsc"
+
 -- Mapped here, before any LSP attaches, so Neovim does not claim K for hover in each buffer
 vim.keymap.set({ "n", "v" }, "K", "3k")
 

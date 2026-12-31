@@ -407,6 +407,29 @@ url = "https://github.com/kiki-ki/katanuki/releases/download/v0.5.0/katanuki_0.5
 url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/975283317"
 provenance = "github-attestations"
 
+[[tools."github:qu8n/mddog"]]
+version = "2.1.0"
+backend = "github:qu8n/mddog"
+specifiers = ["latest"]
+
+[tools."github:qu8n/mddog"."platforms.linux-arm64"]
+checksum = "sha256:d3f21f34ba4ef00ef6b1eeedc20b38c2c2a91e1970b02baac0f7579929317452"
+checksum_source = "mise-versions"
+url = "https://github.com/qu8n/mddog/releases/download/v2.1.0/mdd-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/qu8n/mddog/releases/assets/943168650"
+
+[tools."github:qu8n/mddog"."platforms.linux-x64"]
+checksum = "sha256:bb82d7a97ebf1fd5fa56237c297215284e92f74f35ad5f2c765061b79ca4709b"
+checksum_source = "mise-versions"
+url = "https://github.com/qu8n/mddog/releases/download/v2.1.0/mdd-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/qu8n/mddog/releases/assets/943168646"
+
+[tools."github:qu8n/mddog"."platforms.macos-arm64"]
+checksum = "sha256:e1e892f7425b6d921beaf65ced4e3de0034cfc308967ed91526a6dc624095af6"
+checksum_source = "mise-versions"
+url = "https://github.com/qu8n/mddog/releases/download/v2.1.0/mdd-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/qu8n/mddog/releases/assets/943168647"
+
 [[tools."github:seachicken/gh-poi"]]
 version = "0.18.8"
 backend = "github:seachicken/gh-poi"

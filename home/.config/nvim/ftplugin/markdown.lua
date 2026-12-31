@@ -13,11 +13,11 @@ end
 local function split_ghostty(command)
   local tty = "/dev/" .. run("ps", "-o", "tty=", "-p", tostring(vim.uv.os_getppid()))
   local script = [[
-    on run {ttyPath, command}
+    on run {ttyPath, shellInput}
       tell application "Ghostty"
         set current to first terminal whose tty is ttyPath
         set config to new surface configuration
-        set initial input of config to command & linefeed
+        set initial input of config to shellInput & linefeed
         split current direction right with configuration config
         focus current
       end tell

@@ -118,6 +118,10 @@ alias dc="docker compose"
 # terraform
 alias tf="terraform"
 
+# neovim
+alias vi="nvim"
+alias vim="nvim"
+
 # bundler
 alias be="bundle exec"
 alias bi="bundle install"

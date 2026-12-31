@@ -12,7 +12,6 @@
 "apt:lsof" = "latest"
 "apt:procps" = "latest"
 "apt:unzip" = "latest"
-"apt:vim" = "latest"
 "apt:zsh" = "latest"
 
 [bootstrap.user]

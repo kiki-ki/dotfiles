@@ -1,4 +1,4 @@
--- Free H/L/K for the motions carried over from .vimrc; buffers stay on [b/]b and hover moves to gh
+-- Free H/L/K for the motions in config/keymaps.lua and config/options.lua; buffers stay on [b/]b and hover moves to gh
 return {
   {
     "akinsho/bufferline.nvim",

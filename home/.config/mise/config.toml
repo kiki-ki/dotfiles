@@ -40,6 +40,7 @@ python = "latest"
 "aqua:astral-sh/uv" = "latest"
 
 "github:seachicken/gh-poi" = { version = "latest", bin = "gh-poi" }
+"github:qu8n/mddog" = "latest"
 "github:kiki-ki/go-qo" = "latest"
 "github:kiki-ki/katanuki" = "latest"
 

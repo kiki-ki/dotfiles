@@ -1,28 +1,43 @@
-local function herdr(...)
-  local result = vim.system({ "herdr", "pane", ... }, { text = true }):wait()
-  if result.code ~= 0 then
-    error(vim.trim(result.stderr), 0)
-  end
-  return result.stdout
+local function run(...)
+  local result = vim.system({ ... }, { text = true }):wait()
+  assert(result.code == 0, result.stderr)
+  return vim.trim(result.stdout)
 end
 
--- mddog draws images, which Neovim's terminal cannot show, so it runs in a herdr pane beside Neovim
+local function split_herdr(command)
+  local split = vim.json.decode(run("herdr", "pane", "split", "--current", "--direction", "right", "--no-focus"))
+  run("herdr", "pane", "run", split.result.pane.pane_id, command)
+end
+
+-- Found by tty, because "front window" can be another window when Neovim is in the quick terminal
+local function split_ghostty(command)
+  local tty = "/dev/" .. run("ps", "-o", "tty=", "-p", tostring(vim.uv.os_getppid()))
+  local script = [[
+    on run {ttyPath, command}
+      tell application "Ghostty"
+        set current to first terminal whose tty is ttyPath
+        set config to new surface configuration
+        set initial input of config to command & linefeed
+        split current direction right with configuration config
+        focus current
+      end tell
+    end run
+  ]]
+  run("osascript", "-e", script, tty, command)
+end
+
+-- mddog draws images, which Neovim's terminal cannot show, so it runs in a split beside Neovim
 local function preview()
   local file = vim.api.nvim_buf_get_name(0)
   if file == "" then
     return vim.notify("No file in this buffer", vim.log.levels.WARN)
   end
-  if not vim.env.HERDR_PANE_ID then
-    return vim.notify("Markdown preview needs herdr", vim.log.levels.WARN)
+  local split = vim.env.HERDR_PANE_ID and split_herdr or vim.env.TERM_PROGRAM == "ghostty" and split_ghostty
+  if not split then
+    return vim.notify("Markdown preview needs herdr or Ghostty", vim.log.levels.WARN)
   end
   vim.cmd("silent update")
-  local ok, err = pcall(function()
-    local split = vim.json.decode(herdr("split", "--current", "--direction", "right", "--no-focus"))
-    herdr("run", split.result.pane.pane_id, "mdd " .. vim.fn.shellescape(file) .. " && exit")
-  end)
-  if not ok then
-    vim.notify(err, vim.log.levels.ERROR, { title = "Markdown Preview" })
-  end
+  split("mdd " .. vim.fn.shellescape(file) .. " && exit")
 end
 
 vim.keymap.set("n", "<leader>cp", preview, { buffer = true, desc = "Markdown Preview" })

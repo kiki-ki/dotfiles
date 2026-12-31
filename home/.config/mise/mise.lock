@@ -362,26 +362,26 @@ url_api = "https://api.github.com/repos/suzuki-shunsuke/ghtkn/releases/assets/67
 provenance = "github-attestations"
 
 [[tools."github:kiki-ki/go-qo"]]
-version = "0.5.3"
+version = "1.0.0"
 backend = "github:kiki-ki/go-qo"
 specifiers = ["latest"]
 
 [tools."github:kiki-ki/go-qo"."platforms.linux-arm64"]
-checksum = "sha256:37c409beb44203c374ce2d0ef49323bf86e9f497a40772963ca0de60c1bf9ed5"
-url = "https://github.com/kiki-ki/go-qo/releases/download/v0.5.3/qo_0.5.3_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/803556711"
+checksum = "sha256:a147fde496266d713a8f37604ca15fc05f4331cc656820eb99227435230661f0"
+url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.0/qo_1.0.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/935806242"
 provenance = "github-attestations"
 
 [tools."github:kiki-ki/go-qo"."platforms.linux-x64"]
-checksum = "sha256:ca033e42fa362649c86355311abd537eed9790f94e5fb762cebc29a1343dcd0e"
-url = "https://github.com/kiki-ki/go-qo/releases/download/v0.5.3/qo_0.5.3_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/803556715"
+checksum = "sha256:9d518db00929f43a4f685cdfe7459b09c5fd9f5bc1c070618f91ca205ac0e8a4"
+url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.0/qo_1.0.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/935806243"
 provenance = "github-attestations"
 
 [tools."github:kiki-ki/go-qo"."platforms.macos-arm64"]
-checksum = "sha256:82d0ead267cd97cde35437b40cc5ed1774e3d22b0937663e89191a883391b35f"
-url = "https://github.com/kiki-ki/go-qo/releases/download/v0.5.3/qo_0.5.3_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/803556714"
+checksum = "sha256:0f253e52fa2dd5e68acdaafc0d2f1b6027863e743fcafdff45ac518bf71f5764"
+url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.0/qo_1.0.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/935806245"
 provenance = "github-attestations"
 
 [[tools."github:kiki-ki/katanuki"]]

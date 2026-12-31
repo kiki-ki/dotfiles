@@ -1,6 +1,9 @@
 [tools]
+"aqua:abiosoft/colima" = "latest"
+"aqua:docker/cli" = "latest"
 "aqua:koalaman/shellcheck" = "latest"
 "aqua:kubernetes/kubectl" = "latest"
+"aqua:lima-vm/lima" = "latest"
 "aqua:stern/stern" = "latest"
 "github:googleworkspace/cli" = "latest"
 

@@ -3,6 +3,9 @@ vim.opt.listchars = { tab = "»-", trail = "·", extends = "»", precedes = "«"
 vim.opt.relativenumber = false
 vim.opt.conceallevel = 0
 
+-- TypeScript 7 has the language server built in, so it needs no separate one such as vtsls
+vim.g.lazyvim_ts_lsp = "tsc"
+
 -- Mapped here, before any LSP attaches, so Neovim does not claim K for hover in each buffer
 vim.keymap.set({ "n", "v" }, "K", "3k")
 

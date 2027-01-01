@@ -95,21 +95,21 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898257654"
 provenance = "github-attestations"
 
 [[tools."aqua:aws/aws-cli"]]
-version = "2.44.9"
+version = "2.44.10"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools."aqua:aws/aws-cli"."platforms.linux-arm64"]
-checksum = "sha256:f00874927d78921320ca282a988ded2e776d176d26ba8f433cd3b2937690652f"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.9.zip"
+checksum = "sha256:469277ce294bcdce45e03f076c04e86ff68baf06c9df4c8240b4b37607b7154b"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.10.zip"
 
 [tools."aqua:aws/aws-cli"."platforms.linux-x64"]
-checksum = "sha256:a3284927f97774184de34af867452165dcd6382fdfce8a01fb9759acfbad08b7"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.9.zip"
+checksum = "sha256:63c906355a263ac275dad2bc812e2c22652822575b72ee521c3771a6b7c15765"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.10.zip"
 
 [tools."aqua:aws/aws-cli"."platforms.macos-arm64"]
-checksum = "blake3:6c9488b31cfafdb5de28a05f48d6b2e5711a6302fcc22cf18d1bc72356a93846"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.9.pkg"
+checksum = "sha256:8a885a000d5231cd92ca4a3e24ee1453940b26855167fbd71ff5e11ee65e5540"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.10.pkg"
 
 [[tools."aqua:charmbracelet/gum"]]
 version = "2.0.2"

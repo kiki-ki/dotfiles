@@ -95,21 +95,21 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898257654"
 provenance = "github-attestations"
 
 [[tools."aqua:aws/aws-cli"]]
-version = "2.44.8"
+version = "2.44.9"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools."aqua:aws/aws-cli"."platforms.linux-arm64"]
-checksum = "sha256:6310548fa94e90bfa2a789495d841076a5997ae484ede67dca89c7e649a8e348"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.8.zip"
+checksum = "sha256:f00874927d78921320ca282a988ded2e776d176d26ba8f433cd3b2937690652f"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.9.zip"
 
 [tools."aqua:aws/aws-cli"."platforms.linux-x64"]
-checksum = "sha256:26bcf80dd4a42ea441b4d0e6a993bc517814e4aa2af56d9b943996148cbeae32"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.8.zip"
+checksum = "sha256:a3284927f97774184de34af867452165dcd6382fdfce8a01fb9759acfbad08b7"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.9.zip"
 
 [tools."aqua:aws/aws-cli"."platforms.macos-arm64"]
-checksum = "sha256:acd55a7f008deb7d7e76a8e2bb6ea59e699f6765fa4af69a042d8db30b9d27b0"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.pkg"
+checksum = "blake3:6c9488b31cfafdb5de28a05f48d6b2e5711a6302fcc22cf18d1bc72356a93846"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.9.pkg"
 
 [[tools."aqua:charmbracelet/gum"]]
 version = "2.0.2"
@@ -488,49 +488,49 @@ url_api = "https://api.github.com/repos/tree-sitter/tree-sitter/releases/assets/
 provenance = "github-attestations"
 
 [[tools."github:kiki-ki/go-qo"]]
-version = "1.0.0"
+version = "1.0.1"
 backend = "github:kiki-ki/go-qo"
 specifiers = ["latest"]
 
 [tools."github:kiki-ki/go-qo"."platforms.linux-arm64"]
-checksum = "sha256:a147fde496266d713a8f37604ca15fc05f4331cc656820eb99227435230661f0"
-url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.0/qo_1.0.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/935806242"
+checksum = "sha256:2bbe32c4816cb1b86d91c440c35c371531a342aa90077ad3450dc8171e5c37f7"
+url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.1/qo_1.0.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/979168439"
 provenance = "github-attestations"
 
 [tools."github:kiki-ki/go-qo"."platforms.linux-x64"]
-checksum = "sha256:9d518db00929f43a4f685cdfe7459b09c5fd9f5bc1c070618f91ca205ac0e8a4"
-url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.0/qo_1.0.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/935806243"
+checksum = "sha256:dcd11ddcdc9dcb711edff9a90907ad260463b0dfb5c876dfba89c61882a922f3"
+url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.1/qo_1.0.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/979168442"
 provenance = "github-attestations"
 
 [tools."github:kiki-ki/go-qo"."platforms.macos-arm64"]
-checksum = "sha256:0f253e52fa2dd5e68acdaafc0d2f1b6027863e743fcafdff45ac518bf71f5764"
-url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.0/qo_1.0.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/935806245"
+checksum = "sha256:4cacc56f1162f56eecccd6482e96b3973dfc54eff5b7550af3473da3251235b3"
+url = "https://github.com/kiki-ki/go-qo/releases/download/v1.0.1/qo_1.0.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/kiki-ki/go-qo/releases/assets/979168438"
 provenance = "github-attestations"
 
 [[tools."github:kiki-ki/katanuki"]]
-version = "0.5.0"
+version = "0.12.0"
 backend = "github:kiki-ki/katanuki"
 specifiers = ["latest"]
 
 [tools."github:kiki-ki/katanuki"."platforms.linux-arm64"]
-checksum = "sha256:266956bc551386d5e78c3dd3b9e6b3ddd6f629d6809b1428b777f48ea5d7a5b1"
-url = "https://github.com/kiki-ki/katanuki/releases/download/v0.5.0/katanuki_0.5.0_linux_arm64.tar.xz"
-url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/975283313"
+checksum = "sha256:47464241b7e06699fce76b7f178017170c47da7095d52a1285a4665bd3351ac0"
+url = "https://github.com/kiki-ki/katanuki/releases/download/v0.12.0/katanuki_0.12.0_linux_arm64.tar.xz"
+url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/981379301"
 provenance = "github-attestations"
 
 [tools."github:kiki-ki/katanuki"."platforms.linux-x64"]
-checksum = "sha256:a151e312108b380de4101fb403bd54cd431794cdfe2e53514c8c59c2f72bf91c"
-url = "https://github.com/kiki-ki/katanuki/releases/download/v0.5.0/katanuki_0.5.0_linux_amd64.tar.xz"
-url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/975283319"
+checksum = "sha256:c2dd898267fe33c205ad832faeb86a1a092aaa6fc0b2cb9f6a634dd7eeca5e2d"
+url = "https://github.com/kiki-ki/katanuki/releases/download/v0.12.0/katanuki_0.12.0_linux_amd64.tar.xz"
+url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/981379298"
 provenance = "github-attestations"
 
 [tools."github:kiki-ki/katanuki"."platforms.macos-arm64"]
-checksum = "sha256:0c6c36993fe9accf2d82e3488dab2f7f3e694b1d2395d228649bc3ac884894a0"
-url = "https://github.com/kiki-ki/katanuki/releases/download/v0.5.0/katanuki_0.5.0_darwin_arm64.tar.xz"
-url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/975283317"
+checksum = "sha256:101110fe90de5b809458de6bcd018226cfed6b20eb8a24cb33ab8ee48a2490f1"
+url = "https://github.com/kiki-ki/katanuki/releases/download/v0.12.0/katanuki_0.12.0_darwin_arm64.tar.xz"
+url_api = "https://api.github.com/repos/kiki-ki/katanuki/releases/assets/981379302"
 provenance = "github-attestations"
 
 [[tools."github:qu8n/mddog"]]

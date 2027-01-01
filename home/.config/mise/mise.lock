@@ -557,27 +557,27 @@ url = "https://github.com/qu8n/mddog/releases/download/v2.1.0/mdd-macos-arm64.ta
 url_api = "https://api.github.com/repos/qu8n/mddog/releases/assets/943168647"
 
 [[tools."github:seachicken/gh-poi"]]
-version = "0.18.8"
+version = "0.18.9"
 backend = "github:seachicken/gh-poi"
 specifiers = ["latest"]
 
 [tools."github:seachicken/gh-poi"."platforms.linux-arm64"]
-checksum = "sha256:0d4d7d39698c6434aa6ad3949508442a0ce626b3ad73327a54118c9240ad9ecb"
+checksum = "sha256:41e1b5002852a6abf1c5532d8a202e9bf713390a6452f186ccdcede8fc3f4504"
 checksum_source = "mise-versions"
-url = "https://github.com/seachicken/gh-poi/releases/download/v0.18.8/linux-arm64"
-url_api = "https://api.github.com/repos/seachicken/gh-poi/releases/assets/869683080"
+url = "https://github.com/seachicken/gh-poi/releases/download/v0.18.9/linux-arm64"
+url_api = "https://api.github.com/repos/seachicken/gh-poi/releases/assets/964900854"
 
 [tools."github:seachicken/gh-poi"."platforms.linux-x64"]
-checksum = "sha256:6e6577967955d1f7710c33fdadbd0f8ecdb815f1c82f99cf2f8b3b2a3f6414c3"
+checksum = "sha256:06eb6abb98dca1756a8ca1ab808d96c4416c050268002c60428e9f1a526c3e68"
 checksum_source = "mise-versions"
-url = "https://github.com/seachicken/gh-poi/releases/download/v0.18.8/linux-amd64"
-url_api = "https://api.github.com/repos/seachicken/gh-poi/releases/assets/869683078"
+url = "https://github.com/seachicken/gh-poi/releases/download/v0.18.9/linux-amd64"
+url_api = "https://api.github.com/repos/seachicken/gh-poi/releases/assets/964900821"
 
 [tools."github:seachicken/gh-poi"."platforms.macos-arm64"]
-checksum = "sha256:20e6bc2488d93fb8a025773e1b6ed2ae738c923ed639b11d0e91cee6113fab4f"
+checksum = "sha256:170291d1adfbffba3104e731b772f63d3d37a0dafc4ce988ba996afe2981067d"
 checksum_source = "mise-versions"
-url = "https://github.com/seachicken/gh-poi/releases/download/v0.18.8/darwin-arm64"
-url_api = "https://api.github.com/repos/seachicken/gh-poi/releases/assets/869683123"
+url = "https://github.com/seachicken/gh-poi/releases/download/v0.18.9/darwin-arm64"
+url_api = "https://api.github.com/repos/seachicken/gh-poi/releases/assets/964900770"
 
 [[tools.go]]
 version = "1.27.5"
